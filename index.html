@@ -3,150 +3,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Edexcel IAL Chemistry — Unit 1</title>
+<title>Edexcel IAL Physics — Unit 1: Mechanics &amp; Materials</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #0f1117;
-  --surface: #171b26;
-  --surface2: #1e2433;
-  --border: #2a3045;
-  --border2: #3a4560;
-  --text: #e8eaf0;
-  --muted: #7a84a0;
-  --faint: #3a4255;
-  --accent: #4f9cf9;
-  --accent2: #7c3aed;
-  --green: #22c55e;
-  --green-bg: rgba(34,197,94,0.08);
-  --red: #ef4444;
-  --red-bg: rgba(239,68,68,0.08);
-  --amber: #f59e0b;
-  --amber-bg: rgba(245,158,11,0.08);
-  --teal: #14b8a6;
-  --teal-bg: rgba(20,184,166,0.08);
+  --bg: #0c0f1a;
+  --surface: #131726;
+  --surface2: #1a1f30;
+  --border: #252d42;
+  --border2: #323d58;
+  --text: #e8eaf2;
+  --muted: #6b779a;
+  --faint: #2e3650;
+  --accent: #38bdf8;
+  --green: #34d399;
+  --green-bg: rgba(52,211,153,0.08);
+  --red: #f87171;
+  --red-bg: rgba(248,113,113,0.08);
+  --amber: #fbbf24;
+  --amber-bg: rgba(251,191,36,0.08);
+  --teal: #2dd4bf;
+  --teal-bg: rgba(45,212,191,0.08);
   --purple: #a78bfa;
   --purple-bg: rgba(167,139,250,0.08);
   --coral: #fb923c;
+  --coral-bg: rgba(251,146,60,0.08);
+  --blue-bg: rgba(56,189,248,0.08);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px}
 
-/* ─── Layout ─── */
 .shell{display:flex;min-height:100vh}
 .sidebar{width:260px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);position:sticky;top:0;height:100vh;overflow-y:auto;padding:1.5rem 0}
 .main{flex:1;max-width:900px;padding:3rem 2.5rem 6rem;overflow-x:hidden}
 
-/* ─── Sidebar ─── */
 .sidebar-logo{padding:0 1.5rem 1.5rem;border-bottom:1px solid var(--border);margin-bottom:1rem}
 .sidebar-logo .unit{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
 .sidebar-logo .title{font-size:13px;font-weight:600;color:var(--text);line-height:1.3}
-.nav-section{padding:0.25rem 0}
 .nav-heading{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0.6rem 1.5rem 0.3rem;margin-top:0.5rem}
 .nav-link{display:flex;align-items:center;gap:8px;padding:0.45rem 1.5rem;font-size:12.5px;color:var(--muted);text-decoration:none;transition:color .15s,background .15s;border-left:2px solid transparent}
 .nav-link:hover{color:var(--text);background:var(--surface2)}
-.nav-link.active{color:var(--accent);border-left-color:var(--accent);background:rgba(79,156,249,.06)}
+.nav-link.active{color:var(--accent);border-left-color:var(--accent);background:rgba(56,189,248,.06)}
 .nav-link .dot{width:6px;height:6px;border-radius:50%;background:var(--faint);flex-shrink:0;transition:background .15s}
 .nav-link.active .dot,.nav-link:hover .dot{background:var(--accent)}
 
-/* ─── Headers ─── */
 .page-header{margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
-.page-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem}
-.page-title{font-family:'Lora',serif;font-size:2.4rem;font-weight:600;line-height:1.2;color:var(--text);margin-bottom:0.75rem}
+.page-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
+.page-title{font-family:'Lora',serif;font-size:2.4rem;font-weight:600;line-height:1.2;color:var(--text);margin-bottom:.75rem}
 .page-desc{font-size:14px;color:var(--muted);max-width:540px;line-height:1.7}
 .exam-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.25rem}
 .pill{font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 10px;border-radius:100px;border:1px solid var(--border);color:var(--muted)}
 .pill.highlight{border-color:var(--accent);color:var(--accent)}
 
-/* ─── Sections ─── */
 .topic-section{margin-bottom:4rem;scroll-margin-top:2rem}
 .section-header{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem}
-.section-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);background:rgba(79,156,249,.1);padding:3px 8px;border-radius:4px;flex-shrink:0}
+.section-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);background:var(--blue-bg);padding:3px 8px;border-radius:4px;flex-shrink:0}
 .section-title{font-family:'Lora',serif;font-size:1.5rem;font-weight:600;color:var(--text)}
 .section-divider{flex:1;height:1px;background:var(--border)}
 
-/* ─── Content blocks ─── */
-.prose p{color:#c8ccd8;margin-bottom:1rem;font-size:14.5px;line-height:1.75}
+.prose p{color:#bfc5d8;margin-bottom:1rem;font-size:14.5px;line-height:1.75}
 .prose p:last-child{margin-bottom:0}
 .prose strong{color:var(--text);font-weight:600}
 
 .card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.25rem}
 .card-title{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
 .card-title::before{content:'';width:3px;height:14px;border-radius:2px;flex-shrink:0}
-.card.blue .card-title{color:var(--accent)}
-.card.blue .card-title::before{background:var(--accent)}
-.card.green .card-title{color:var(--green)}
-.card.green .card-title::before{background:var(--green)}
-.card.amber .card-title{color:var(--amber)}
-.card.amber .card-title::before{background:var(--amber)}
-.card.purple .card-title{color:var(--purple)}
-.card.purple .card-title::before{background:var(--purple)}
-.card.teal .card-title{color:var(--teal)}
-.card.teal .card-title::before{background:var(--teal)}
-.card.coral .card-title{color:var(--coral)}
-.card.coral .card-title::before{background:var(--coral)}
+.card.blue .card-title{color:var(--accent)}.card.blue .card-title::before{background:var(--accent)}
+.card.green .card-title{color:var(--green)}.card.green .card-title::before{background:var(--green)}
+.card.amber .card-title{color:var(--amber)}.card.amber .card-title::before{background:var(--amber)}
+.card.purple .card-title{color:var(--purple)}.card.purple .card-title::before{background:var(--purple)}
+.card.teal .card-title{color:var(--teal)}.card.teal .card-title::before{background:var(--teal)}
+.card.coral .card-title{color:var(--coral)}.card.coral .card-title::before{background:var(--coral)}
 
-/* ─── Definition boxes ─── */
 .def{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-bottom:1rem}
 .def .def-term{font-size:12px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
-.def .def-text{font-size:14px;color:#c8ccd8;line-height:1.65}
+.def .def-text{font-size:14px;color:#bfc5d8;line-height:1.65}
 
-/* ─── Key equation boxes ─── */
-.equation-box{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:1rem 1.25rem;margin-bottom:1rem;display:flex;align-items:center;gap:1rem}
-.eq-label{font-size:11px;color:var(--muted);min-width:110px;font-style:italic}
-.eq-formula{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--amber);font-weight:500;flex:1}
+.equation-box{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:.9rem 1.25rem;margin-bottom:.75rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.eq-label{font-size:11px;color:var(--muted);min-width:130px;font-style:italic}
+.eq-formula{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--amber);font-weight:500;flex:1}
+.eq-units{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);white-space:nowrap}
 
-/* ─── Tables ─── */
 .data-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:1rem}
 .data-table th{background:var(--surface2);color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:9px 14px;border-bottom:1px solid var(--border);text-align:left}
-.data-table td{padding:9px 14px;border-bottom:1px solid var(--border);color:#c8ccd8;vertical-align:top}
+.data-table td{padding:9px 14px;border-bottom:1px solid var(--border);color:#bfc5d8;vertical-align:top}
 .data-table tr:last-child td{border-bottom:none}
 .data-table tr:hover td{background:var(--surface2)}
 
-/* ─── Lists ─── */
 .check-list{list-style:none;margin-bottom:1rem}
-.check-list li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#c8ccd8;padding:4px 0;line-height:1.6}
+.check-list li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#bfc5d8;padding:4px 0;line-height:1.6}
 .check-list li::before{content:'→';color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:12px;flex-shrink:0;margin-top:2px}
-.check-list.green li::before{color:var(--green);content:'✓'}
-.check-list.amber li::before{color:var(--amber);content:'!'}
 
-/* ─── Grid layouts ─── */
 .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1rem}
 .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1rem}
 
-/* ─── Atom diagram ─── */
-.atom-vis{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1.5rem;text-align:center}
-.shell-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:1rem}
-.shell-table th,.shell-table td{padding:7px 12px;border:1px solid var(--border);text-align:center}
-.shell-table th{background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase}
-
-/* ─── Callout boxes ─── */
 .callout{border-radius:8px;padding:1rem 1.25rem;margin-bottom:1rem;display:flex;gap:12px;align-items:flex-start}
-.callout-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.callout-icon{font-size:15px;flex-shrink:0;margin-top:2px}
 .callout-text{font-size:13.5px;line-height:1.65}
-.callout.tip{background:var(--teal-bg);border:1px solid rgba(20,184,166,.25)}
+.callout.tip{background:var(--teal-bg);border:1px solid rgba(45,212,191,.2)}
 .callout.tip .callout-text{color:#99f6e4}
-.callout.warn{background:var(--amber-bg);border:1px solid rgba(245,158,11,.25)}
+.callout.warn{background:var(--amber-bg);border:1px solid rgba(251,191,36,.2)}
 .callout.warn .callout-text{color:#fde68a}
-.callout.exam{background:var(--purple-bg);border:1px solid rgba(167,139,250,.25)}
+.callout.exam{background:var(--purple-bg);border:1px solid rgba(167,139,250,.2)}
 .callout.exam .callout-text{color:#ddd6fe}
+.callout.core{background:var(--coral-bg);border:1px solid rgba(251,146,60,.2)}
+.callout.core .callout-text{color:#fed7aa}
 
-/* ─── Bonding visual cards ─── */
-.bond-card{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-align:center}
-.bond-card .bond-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
-.bond-card .bond-desc{font-size:12px;color:var(--muted);line-height:1.5}
-.bond-svg{margin:0.75rem auto}
+/* suvat card */
+.suvat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin-bottom:1rem}
+.suvat-item{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:.9rem 1rem}
+.suvat-eq{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--amber);margin-bottom:4px}
+.suvat-note{font-size:12px;color:var(--muted)}
 
-/* ─── Organic chemistry ─── */
-.organic-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:1rem}
-.organic-header{padding:0.75rem 1.25rem;background:var(--surface2);display:flex;align-items:center;justify-content:space-between}
-.organic-name{font-weight:600;font-size:14px;color:var(--text)}
-.organic-formula{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--amber)}
-.organic-body{padding:1.25rem}
-.organic-body p{font-size:13.5px;color:#c8ccd8;margin-bottom:0.5rem}
+/* vector diagram placeholder */
+.diagram-box{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1.25rem;margin-bottom:1rem;text-align:center}
+.diagram-box svg{max-width:100%}
 
-/* ─── Quiz ─── */
+/* stress-strain labels */
+.ss-label{font-size:12px;fill:#6b779a;font-family:'JetBrains Mono',monospace}
+.ss-axis{stroke:#2e3650;stroke-width:1.5}
+.ss-curve{fill:none;stroke:#38bdf8;stroke-width:2}
+.ss-point{fill:#fbbf24}
+
+/* Quiz */
 .quiz-section{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:2rem}
 .quiz-header{padding:1.25rem 1.5rem;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
 .quiz-title{font-size:14px;font-weight:600;color:var(--text)}
@@ -155,10 +135,10 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-
 .quiz-prog-bg{height:2px;background:var(--border);margin-bottom:1.5rem}
 .quiz-prog-fill{height:2px;background:var(--accent);transition:width .4s;width:0%}
 .q-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:6px}
-.q-text{font-size:15px;font-weight:500;color:var(--text);margin-bottom:1.25rem;line-height:1.55}
+.q-text{font-size:15px;font-weight:500;color:var(--text);margin-bottom:1.25rem;line-height:1.55;white-space:pre-line}
 .q-opts{display:flex;flex-direction:column;gap:7px}
-.q-opt{background:transparent;border:1px solid var(--border2);border-radius:7px;padding:10px 14px;font-size:13.5px;color:#c8ccd8;text-align:left;cursor:pointer;display:flex;align-items:flex-start;gap:10px;transition:background .12s,border-color .12s;font-family:'Inter',sans-serif;line-height:1.45}
-.q-opt:hover:not(:disabled){background:rgba(79,156,249,.06);border-color:var(--accent)}
+.q-opt{background:transparent;border:1px solid var(--border2);border-radius:7px;padding:10px 14px;font-size:13.5px;color:#bfc5d8;text-align:left;cursor:pointer;display:flex;align-items:flex-start;gap:10px;transition:background .12s,border-color .12s;font-family:'Inter',sans-serif;line-height:1.45}
+.q-opt:hover:not(:disabled){background:var(--blue-bg);border-color:var(--accent)}
 .q-opt:disabled{cursor:default}
 .q-ltr{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);min-width:16px;flex-shrink:0;padding-top:2px}
 .q-opt.correct{background:var(--green-bg);border-color:var(--green)}
@@ -168,9 +148,9 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-
 .q-opt.reveal{background:var(--green-bg);border-color:var(--green)}
 .q-opt.reveal .q-ltr,.q-opt.reveal .q-txt{color:var(--green)}
 .q-fb{margin-top:1rem;padding:10px 14px;border-radius:7px;font-size:13px;line-height:1.6;display:none}
-.q-fb.c{background:var(--green-bg);color:#86efac;border:1px solid rgba(34,197,94,.2);display:block}
-.q-fb.w{background:var(--red-bg);color:#fca5a5;border:1px solid rgba(239,68,68,.2);display:block}
-.q-nxt{margin-top:1.25rem;background:var(--accent);border:none;border-radius:7px;padding:9px 20px;font-size:13px;font-weight:500;color:#fff;cursor:pointer;display:none;font-family:'Inter',sans-serif;transition:opacity .15s}
+.q-fb.c{background:var(--green-bg);color:#6ee7b7;border:1px solid rgba(52,211,153,.2);display:block}
+.q-fb.w{background:var(--red-bg);color:#fca5a5;border:1px solid rgba(248,113,113,.2);display:block}
+.q-nxt{margin-top:1.25rem;background:var(--accent);border:none;border-radius:7px;padding:9px 20px;font-size:13px;font-weight:500;color:#0c0f1a;cursor:pointer;display:none;font-family:'Inter',sans-serif;transition:opacity .15s}
 .q-nxt:hover{opacity:.85}
 .q-score{text-align:center;padding:1.5rem;display:none}
 .q-score-n{font-size:2.5rem;font-weight:300;color:var(--text);line-height:1}
@@ -181,13 +161,6 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-
 .q-retry{background:transparent;border:1px solid var(--border2);border-radius:7px;padding:8px 20px;font-size:12px;color:var(--muted);cursor:pointer;font-family:'Inter',sans-serif;transition:border-color .15s,color .15s}
 .q-retry:hover{border-color:var(--accent);color:var(--accent)}
 
-/* ─── Progress tracker ─── */
-.topic-progress{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem}
-.tp-item{font-size:11px;padding:5px 12px;border-radius:100px;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .15s;text-decoration:none}
-.tp-item:hover{border-color:var(--accent);color:var(--accent)}
-.tp-item.done{border-color:var(--green);color:var(--green);background:var(--green-bg)}
-
-/* ─── Mobile ─── */
 .hamburger{display:none;position:fixed;top:1rem;left:1rem;z-index:100;background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:8px 10px;cursor:pointer;color:var(--text);font-size:16px}
 @media(max-width:768px){
   .shell{flex-direction:column}
@@ -197,48 +170,43 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-
   .hamburger{display:block}
   .main{padding-top:4rem}
   .page-title{font-size:1.8rem}
-  .grid-2,.grid-3{grid-template-columns:1fr}
+  .grid-2,.grid-3,.suvat-grid{grid-template-columns:1fr}
+  .equation-box{flex-direction:column;gap:.4rem}
+  .eq-label{min-width:unset}
 }
 </style>
 </head>
 <body>
-
 <button class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
 
 <div class="shell">
-<!-- ─── SIDEBAR ─── -->
-<nav class="sidebar" id="sidebar">
+<nav class="sidebar">
   <div class="sidebar-logo">
-    <div class="unit">WCH11 · IAL</div>
-    <div class="title">Chemistry<br>Unit 1 Notes</div>
+    <div class="unit">WPH11 · IAL</div>
+    <div class="title">Physics<br>Unit 1 Notes</div>
   </div>
-  <div class="nav-section">
-    <div class="nav-heading">Topics</div>
-    <a class="nav-link active" href="#s1"><span class="dot"></span>1. Formulae &amp; Moles</a>
-    <a class="nav-link" href="#s2"><span class="dot"></span>2. Atomic Structure</a>
-    <a class="nav-link" href="#s3"><span class="dot"></span>3. Bonding &amp; Structure</a>
-    <a class="nav-link" href="#s4"><span class="dot"></span>4. Organic &amp; Alkanes</a>
-    <a class="nav-link" href="#s5"><span class="dot"></span>5. Alkenes</a>
-  </div>
-  <div class="nav-section">
-    <div class="nav-heading">Quizzes</div>
-    <a class="nav-link" href="#q1"><span class="dot"></span>Quiz 1 · Moles</a>
-    <a class="nav-link" href="#q2"><span class="dot"></span>Quiz 2 · Atomic Structure</a>
-    <a class="nav-link" href="#q3"><span class="dot"></span>Quiz 3 · Bonding</a>
-    <a class="nav-link" href="#q4"><span class="dot"></span>Quiz 4 · Organic</a>
-  </div>
+  <div class="nav-heading">Topics</div>
+  <a class="nav-link active" href="#s1"><span class="dot"></span>1. Scalars &amp; Vectors</a>
+  <a class="nav-link" href="#s2"><span class="dot"></span>2. Kinematics</a>
+  <a class="nav-link" href="#s3"><span class="dot"></span>3. Forces &amp; Newton's Laws</a>
+  <a class="nav-link" href="#s4"><span class="dot"></span>4. Momentum &amp; Impulse</a>
+  <a class="nav-link" href="#s5"><span class="dot"></span>5. Work, Energy &amp; Power</a>
+  <a class="nav-link" href="#s6"><span class="dot"></span>6. Materials</a>
+  <div class="nav-heading">Quizzes</div>
+  <a class="nav-link" href="#q1"><span class="dot"></span>Quiz 1 · Vectors &amp; Kinematics</a>
+  <a class="nav-link" href="#q2"><span class="dot"></span>Quiz 2 · Forces &amp; Momentum</a>
+  <a class="nav-link" href="#q3"><span class="dot"></span>Quiz 3 · Energy &amp; Power</a>
+  <a class="nav-link" href="#q4"><span class="dot"></span>Quiz 4 · Materials</a>
 </nav>
 
-<!-- ─── MAIN ─── -->
 <main class="main">
 
-  <!-- Page header -->
   <div class="page-header">
     <div class="page-eyebrow">Pearson Edexcel International Advanced Level</div>
-    <h1 class="page-title">Unit 1: Structure, Bonding &amp;<br>Introduction to Organic Chemistry</h1>
-    <p class="page-desc">Complete revision notes covering all five topic areas from the WCH11 specification. Each section includes key definitions, equations, worked examples, and a quiz.</p>
+    <h1 class="page-title">Unit 1: Mechanics<br>&amp; Materials</h1>
+    <p class="page-desc">Complete revision notes for WPH11 covering all specification topics — scalars &amp; vectors, kinematics, forces, momentum, energy, power and materials. Each section includes key equations, diagrams, and a quiz.</p>
     <div class="exam-pills">
-      <span class="pill highlight">WCH11/01</span>
+      <span class="pill highlight">WPH11/01</span>
       <span class="pill">1h 30 min</span>
       <span class="pill">80 marks</span>
       <span class="pill">40% of IAS</span>
@@ -246,104 +214,160 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-
     </div>
   </div>
 
-  <!-- ════════════════════════════════════ -->
-  <!-- SECTION 1: FORMULAE, EQUATIONS & MOLES -->
-  <!-- ════════════════════════════════════ -->
+  <!-- ══════════════════════════════════════ -->
+  <!-- S1: SCALARS & VECTORS                  -->
+  <!-- ══════════════════════════════════════ -->
   <section class="topic-section" id="s1">
     <div class="section-header">
       <span class="section-num">01</span>
-      <h2 class="section-title">Formulae, Equations &amp; Amount of Substance</h2>
+      <h2 class="section-title">Scalars &amp; Vectors</h2>
       <div class="section-divider"></div>
-    </div>
-
-    <div class="prose">
-      <p>The mole is the central concept linking the microscopic world of atoms to measurable macroscopic quantities. One mole of any substance contains <strong>6.022 × 10²³ particles</strong> (Avogadro's constant, Nₐ).</p>
     </div>
 
     <div class="grid-2">
       <div class="def">
-        <div class="def-term">Relative Atomic Mass (Aᵣ)</div>
-        <div class="def-text">The weighted mean mass of an atom of an element relative to 1/12 the mass of a carbon-12 atom.</div>
+        <div class="def-term">Scalar quantity</div>
+        <div class="def-text">Has magnitude only. Examples: speed, distance, mass, temperature, energy, time.</div>
       </div>
       <div class="def">
-        <div class="def-term">Relative Molecular Mass (Mᵣ)</div>
-        <div class="def-text">The sum of the relative atomic masses of all atoms in a molecule.</div>
-      </div>
-      <div class="def">
-        <div class="def-term">Molar Mass (M)</div>
-        <div class="def-text">The mass of one mole of a substance, in g mol⁻¹. Numerically equal to Mᵣ.</div>
-      </div>
-      <div class="def">
-        <div class="def-term">Amount of Substance (n)</div>
-        <div class="def-text">A measure of the number of particles in a sample, measured in moles (mol).</div>
+        <div class="def-term">Vector quantity</div>
+        <div class="def-text">Has both magnitude and direction. Examples: velocity, displacement, force, acceleration, momentum, weight.</div>
       </div>
     </div>
 
     <div class="card blue">
-      <div class="card-title">Key Equations</div>
-      <div class="equation-box">
-        <span class="eq-label">Amount of substance</span>
-        <span class="eq-formula">n = m / M</span>
-      </div>
-      <div class="equation-box">
-        <span class="eq-label">Concentration</span>
-        <span class="eq-formula">c = n / V &nbsp;(V in dm³)</span>
-      </div>
-      <div class="equation-box">
-        <span class="eq-label">Ideal gas (moles)</span>
-        <span class="eq-formula">pV = nRT &nbsp;(p in Pa, V in m³, T in K)</span>
-      </div>
-      <div class="equation-box">
-        <span class="eq-label">Molar gas volume</span>
-        <span class="eq-formula">V = 24.0 dm³ mol⁻¹ &nbsp;at RTP</span>
-      </div>
-      <div class="equation-box">
-        <span class="eq-label">% yield</span>
-        <span class="eq-formula">% yield = (actual / theoretical) × 100</span>
-      </div>
-      <div class="equation-box">
-        <span class="eq-label">Atom economy</span>
-        <span class="eq-formula">AE = (Mᵣ of desired / ΣMᵣ of all products) × 100</span>
-      </div>
-    </div>
-
-    <div class="card amber">
-      <div class="card-title">Empirical &amp; Molecular Formulae</div>
+      <div class="card-title">Adding &amp; Resolving Vectors</div>
       <ul class="check-list">
-        <li><strong>Empirical formula</strong> — simplest whole-number ratio of atoms in a compound.</li>
-        <li><strong>Molecular formula</strong> — actual number of each type of atom in a molecule. May be a multiple of empirical formula.</li>
-        <li>To find empirical formula: convert % by mass → moles → divide by smallest → round to whole numbers.</li>
-        <li>n (multiplier) = Mᵣ ÷ empirical formula mass</li>
+        <li>Vectors are added using a <strong>vector triangle</strong> (tip-to-tail method) or by resolving into components.</li>
+        <li>To resolve: horizontal component = F cos θ &nbsp;|&nbsp; vertical component = F sin θ</li>
+        <li>Resultant magnitude: R = √(Fₓ² + Fᵧ²) &nbsp;|&nbsp; Direction: tan θ = Fᵧ / Fₓ</li>
+        <li>Vector notation: bold <strong>F</strong> or with arrow →F. Magnitude written as |F| or F.</li>
       </ul>
-    </div>
-
-    <div class="card green">
-      <div class="card-title">Balancing Equations &amp; Ionic Equations</div>
-      <ul class="check-list">
-        <li>Atoms and charge must balance on both sides.</li>
-        <li>State symbols: (s) solid · (l) liquid · (g) gas · (aq) aqueous</li>
-        <li>Ionic equations show only the species that change — spectator ions are omitted.</li>
-        <li>Oxidation states must balance in redox equations.</li>
-      </ul>
-    </div>
-
-    <div class="callout tip">
-      <span class="callout-icon">💡</span>
-      <span class="callout-text"><strong>Exam tip:</strong> At RTP (20°C, 1 atm), use 24.0 dm³ mol⁻¹ as the molar volume. At STP (0°C, 1 atm) use 22.4 dm³ mol⁻¹. Always check which conditions the question specifies.</span>
+      <div class="diagram-box">
+        <svg viewBox="0 0 320 160" width="320" height="160" xmlns="http://www.w3.org/2000/svg">
+          <!-- axes -->
+          <line x1="40" y1="130" x2="280" y2="130" stroke="#2e3650" stroke-width="1.5"/>
+          <line x1="40" y1="130" x2="40" y2="20" stroke="#2e3650" stroke-width="1.5"/>
+          <!-- resultant vector -->
+          <line x1="40" y1="130" x2="200" y2="40" stroke="#38bdf8" stroke-width="2.5" marker-end="url(#arr)"/>
+          <!-- horizontal component -->
+          <line x1="40" y1="130" x2="200" y2="130" stroke="#34d399" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arrg)"/>
+          <!-- vertical component -->
+          <line x1="200" y1="130" x2="200" y2="40" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5,3" marker-end="url(#arra)"/>
+          <!-- angle arc -->
+          <path d="M 65 130 A 25 25 0 0 0 58 108" fill="none" stroke="#a78bfa" stroke-width="1.2"/>
+          <!-- labels -->
+          <text x="115" y="55" font-size="12" fill="#38bdf8" font-family="monospace">F (resultant)</text>
+          <text x="105" y="148" font-size="11" fill="#34d399" font-family="monospace">F cos θ</text>
+          <text x="205" y="90" font-size="11" fill="#fbbf24" font-family="monospace">F sin θ</text>
+          <text x="68" y="115" font-size="11" fill="#a78bfa" font-family="monospace">θ</text>
+          <defs>
+            <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#38bdf8"/></marker>
+            <marker id="arrg" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#34d399"/></marker>
+            <marker id="arra" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#fbbf24"/></marker>
+          </defs>
+        </svg>
+      </div>
     </div>
 
     <div class="callout exam">
       <span class="callout-icon">⭐</span>
-      <span class="callout-text"><strong>Common exam question:</strong> Calculate the percentage yield when 5.0 g of CaCO₃ is heated and 2.4 g of CaO is collected. [CaCO₃ → CaO + CO₂ ; theoretical yield = 5.0/100 × 56 = 2.8 g ; % yield = 2.4/2.8 × 100 = 85.7%]</span>
+      <span class="callout-text"><strong>Exam tip:</strong> Always state the direction when giving a vector answer. "25 m s⁻¹" is incomplete — "25 m s⁻¹ at 30° above the horizontal" is correct. Use a protractor and ruler for scale drawings in show-that questions.</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- S2: KINEMATICS                         -->
+  <!-- ══════════════════════════════════════ -->
+  <section class="topic-section" id="s2">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Kinematics</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="def">
+        <div class="def-term">Displacement (s)</div>
+        <div class="def-text">Vector. Distance moved in a specific direction from a reference point. SI unit: metre (m).</div>
+      </div>
+      <div class="def">
+        <div class="def-term">Velocity (v)</div>
+        <div class="def-text">Vector. Rate of change of displacement. v = Δs/Δt. SI unit: m s⁻¹.</div>
+      </div>
+      <div class="def">
+        <div class="def-term">Speed</div>
+        <div class="def-text">Scalar. Magnitude of velocity, or distance/time. SI unit: m s⁻¹.</div>
+      </div>
+      <div class="def">
+        <div class="def-term">Acceleration (a)</div>
+        <div class="def-text">Vector. Rate of change of velocity. a = Δv/Δt. SI unit: m s⁻².</div>
+      </div>
+    </div>
+
+    <div class="card amber">
+      <div class="card-title">SUVAT Equations (Uniform Acceleration Only)</div>
+      <div class="prose"><p style="margin-bottom:.75rem">s = displacement (m) &nbsp;|&nbsp; u = initial velocity (m s⁻¹) &nbsp;|&nbsp; v = final velocity (m s⁻¹) &nbsp;|&nbsp; a = acceleration (m s⁻²) &nbsp;|&nbsp; t = time (s)</p></div>
+      <div class="suvat-grid">
+        <div class="suvat-item"><div class="suvat-eq">v = u + at</div><div class="suvat-note">No s</div></div>
+        <div class="suvat-item"><div class="suvat-eq">s = ut + ½at²</div><div class="suvat-note">No v</div></div>
+        <div class="suvat-item"><div class="suvat-eq">s = vt − ½at²</div><div class="suvat-note">No u</div></div>
+        <div class="suvat-item"><div class="suvat-eq">v² = u² + 2as</div><div class="suvat-note">No t</div></div>
+        <div class="suvat-item"><div class="suvat-eq">s = ½(u + v)t</div><div class="suvat-note">No a</div></div>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title">Motion Graphs</div>
+      <table class="data-table">
+        <thead><tr><th>Graph</th><th>Gradient gives</th><th>Area gives</th></tr></thead>
+        <tbody>
+          <tr><td>Displacement–time (s–t)</td><td>Velocity</td><td>—</td></tr>
+          <tr><td>Velocity–time (v–t)</td><td>Acceleration</td><td>Displacement</td></tr>
+          <tr><td>Acceleration–time (a–t)</td><td>Rate of change of acceleration</td><td>Change in velocity</td></tr>
+        </tbody>
+      </table>
+      <ul class="check-list" style="margin-top:.75rem">
+        <li>Curved s–t graph → changing velocity (acceleration present)</li>
+        <li>Straight v–t graph → uniform acceleration</li>
+        <li>Horizontal v–t line → constant velocity (zero acceleration)</li>
+        <li>Negative gradient on v–t → deceleration</li>
+      </ul>
+    </div>
+
+    <div class="card green">
+      <div class="card-title">Projectile Motion</div>
+      <ul class="check-list">
+        <li>Treat horizontal and vertical components <strong>independently</strong>.</li>
+        <li><strong>Horizontal:</strong> constant velocity (no air resistance) → s = vₓ × t</li>
+        <li><strong>Vertical:</strong> constant acceleration g = 9.81 m s⁻² downward → use SUVAT</li>
+        <li>Time of flight determined by vertical motion. Range determined by horizontal speed × time.</li>
+        <li>At maximum height: vertical velocity = 0</li>
+      </ul>
+    </div>
+
+    <div class="card teal">
+      <div class="card-title">Core Practical 1 — Acceleration of Free Fall (g)</div>
+      <ul class="check-list">
+        <li>Method: Release a ball bearing from an electromagnet; measure time to fall known distance h using an electronic timer.</li>
+        <li>Use h = ½gt² → rearrange to g = 2h/t²</li>
+        <li>Plot h against t²; gradient = g/2; multiply by 2 to get g.</li>
+        <li>Sources of error: reaction time (use electronic timing), parallax when measuring h, air resistance (use dense ball).</li>
+      </ul>
+    </div>
+
+    <div class="callout exam">
+      <span class="callout-icon">⭐</span>
+      <span class="callout-text"><strong>Exam tip:</strong> In projectile questions, always define a positive direction at the start. If "downward is positive" then g = +9.81 m s⁻², initial upward velocity is negative. Consistent sign convention avoids sign errors.</span>
     </div>
 
     <!-- QUIZ 1 -->
     <div class="quiz-section" id="q1">
       <div class="quiz-header">
-        <span class="quiz-title">Quiz 1 — Formulae &amp; Amount of Substance</span>
+        <span class="quiz-title">Quiz 1 — Scalars, Vectors &amp; Kinematics</span>
         <span class="quiz-meta" id="q1-meta">10 questions</span>
       </div>
-      <div class="quiz-body" id="q1-body">
+      <div class="quiz-body">
         <div class="quiz-prog-bg"><div class="quiz-prog-fill" id="q1-prog"></div></div>
         <div id="q1-content"></div>
         <div class="q-score" id="q1-score">
@@ -357,108 +381,222 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-
     </div>
   </section>
 
-  <!-- ════════════════════════════════════ -->
-  <!-- SECTION 2: ATOMIC STRUCTURE -->
-  <!-- ════════════════════════════════════ -->
-  <section class="topic-section" id="s2">
+  <!-- ══════════════════════════════════════ -->
+  <!-- S3: FORCES & NEWTON'S LAWS             -->
+  <!-- ══════════════════════════════════════ -->
+  <section class="topic-section" id="s3">
     <div class="section-header">
-      <span class="section-num">02</span>
-      <h2 class="section-title">Atomic Structure &amp; the Periodic Table</h2>
+      <span class="section-num">03</span>
+      <h2 class="section-title">Forces &amp; Newton's Laws</h2>
       <div class="section-divider"></div>
     </div>
 
-    <div class="prose">
-      <p>All atoms consist of a tiny, dense <strong>nucleus</strong> containing protons and neutrons, surrounded by electrons arranged in shells and sub-shells.</p>
-    </div>
-
-    <table class="data-table">
-      <thead><tr><th>Particle</th><th>Relative Mass</th><th>Relative Charge</th><th>Location</th></tr></thead>
-      <tbody>
-        <tr><td>Proton</td><td>1</td><td>+1</td><td>Nucleus</td></tr>
-        <tr><td>Neutron</td><td>1</td><td>0</td><td>Nucleus</td></tr>
-        <tr><td>Electron</td><td>1/1836 (≈0)</td><td>−1</td><td>Shells around nucleus</td></tr>
-      </tbody>
-    </table>
-
-    <div class="grid-2">
-      <div class="def">
-        <div class="def-term">Atomic Number (Z)</div>
-        <div class="def-text">The number of protons in the nucleus of an atom. Defines the element.</div>
-      </div>
-      <div class="def">
-        <div class="def-term">Mass Number (A)</div>
-        <div class="def-text">Total number of protons + neutrons in the nucleus.</div>
-      </div>
-      <div class="def">
-        <div class="def-term">Isotopes</div>
-        <div class="def-text">Atoms of the same element with the same number of protons but different numbers of neutrons (different mass numbers).</div>
-      </div>
-      <div class="def">
-        <div class="def-term">Ion</div>
-        <div class="def-text">An atom or group of atoms that has gained or lost electrons to acquire a net electric charge.</div>
-      </div>
-    </div>
-
     <div class="card blue">
-      <div class="card-title">Electron Configuration</div>
-      <div class="prose">
-        <p>Electrons occupy sub-shells in order of increasing energy: <strong>1s → 2s → 2p → 3s → 3p → 4s → 3d</strong></p>
+      <div class="card-title">Newton's Three Laws of Motion</div>
+      <div class="def" style="border-color:var(--accent)">
+        <div class="def-term">First Law (Inertia)</div>
+        <div class="def-text">An object remains at rest or moves with constant velocity unless acted upon by a resultant (net) force.</div>
       </div>
+      <div class="def" style="border-color:var(--amber)">
+        <div class="def-term">Second Law (F = ma)</div>
+        <div class="def-text">The resultant force on an object is directly proportional to its rate of change of momentum. For constant mass: <strong>F = ma</strong>. Units: N = kg m s⁻².</div>
+      </div>
+      <div class="def" style="border-color:var(--green)">
+        <div class="def-term">Third Law (Action–Reaction)</div>
+        <div class="def-text">When object A exerts a force on object B, object B exerts an equal and opposite force on object A. Forces are equal in magnitude, opposite in direction, same type, act on different objects.</div>
+      </div>
+    </div>
+
+    <div class="card amber">
+      <div class="card-title">Types of Force</div>
       <table class="data-table">
-        <thead><tr><th>Sub-shell</th><th>Max electrons</th><th>Shape</th></tr></thead>
+        <thead><tr><th>Force</th><th>Symbol</th><th>Notes</th></tr></thead>
         <tbody>
-          <tr><td>s</td><td>2</td><td>Spherical</td></tr>
-          <tr><td>p</td><td>6 (3 orbitals × 2)</td><td>Dumbbell (3 orientations)</td></tr>
-          <tr><td>d</td><td>10 (5 orbitals × 2)</td><td>Complex shapes</td></tr>
+          <tr><td>Weight</td><td>W = mg</td><td>Always downward; g = 9.81 m s⁻² on Earth's surface</td></tr>
+          <tr><td>Normal contact force</td><td>N</td><td>Perpendicular to surface; prevents objects passing through each other</td></tr>
+          <tr><td>Friction</td><td>f</td><td>Opposes relative motion; acts along the surface</td></tr>
+          <tr><td>Tension</td><td>T</td><td>Along a string/rope/rod; pulls both ends toward the middle</td></tr>
+          <tr><td>Upthrust</td><td>U</td><td>Upward force from fluid = weight of fluid displaced (Archimedes)</td></tr>
+          <tr><td>Drag</td><td>F_D</td><td>Opposes motion through a fluid; increases with speed</td></tr>
         </tbody>
       </table>
-      <div class="callout tip" style="margin-top:1rem;margin-bottom:0">
-        <span class="callout-icon">💡</span>
-        <span class="callout-text">Na (Z=11): 1s² 2s² 2p⁶ 3s¹ &nbsp;|&nbsp; Fe (Z=26): 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ 4s² &nbsp;|&nbsp; Fe²⁺: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ (4s electrons lost first)</span>
+    </div>
+
+    <div class="card green">
+      <div class="card-title">Equilibrium &amp; Moments</div>
+      <ul class="check-list">
+        <li>An object is in equilibrium when the resultant force = 0 <strong>and</strong> the resultant moment = 0.</li>
+        <li><strong>Moment = Force × perpendicular distance from pivot</strong> (unit: N m)</li>
+        <li>Principle of moments: sum of clockwise moments = sum of anticlockwise moments (for equilibrium).</li>
+        <li>Centre of gravity: the single point where the weight of an object effectively acts.</li>
+        <li>For a free-body diagram: draw the object alone and show all forces acting on it with correct direction and label.</li>
+      </ul>
+      <div class="equation-box">
+        <span class="eq-label">Moment</span>
+        <span class="eq-formula">M = F × d</span>
+        <span class="eq-units">N m</span>
       </div>
     </div>
 
     <div class="card purple">
-      <div class="card-title">Mass Spectrometry</div>
+      <div class="card-title">Terminal Velocity &amp; Drag</div>
       <ul class="check-list">
-        <li>Sample is vaporised → ionised (electron bombardment) → accelerated → deflected by magnetic field → detected.</li>
-        <li>Ions are separated by their <strong>mass-to-charge ratio (m/z)</strong>.</li>
-        <li>The <strong>molecular ion peak (M⁺)</strong> gives the molecular mass of the compound.</li>
-        <li>Aᵣ from mass spectrum: Σ (% abundance × mass number) ÷ 100</li>
-        <li>Isotope peaks: e.g. Cl has ³⁵Cl (75%) and ³⁷Cl (25%) → M⁺ and M+2 peaks in 3:1 ratio.</li>
+        <li>As an object falls, drag increases with speed.</li>
+        <li>Initially: weight &gt; drag → object accelerates.</li>
+        <li>As speed increases, drag increases → net force decreases → acceleration decreases.</li>
+        <li>At <strong>terminal velocity</strong>: drag = weight → zero net force → constant velocity.</li>
+        <li>Opening a parachute increases drag suddenly → decelerates → new, lower terminal velocity.</li>
       </ul>
     </div>
 
-    <div class="card teal">
-      <div class="card-title">Periodic Table Trends</div>
-      <table class="data-table">
-        <thead><tr><th>Property</th><th>Across a Period (→)</th><th>Down a Group (↓)</th></tr></thead>
-        <tbody>
-          <tr><td>Atomic radius</td><td>Decreases (more protons, same shielding)</td><td>Increases (more shells)</td></tr>
-          <tr><td>Ionisation energy (1st)</td><td>Generally increases</td><td>Decreases</td></tr>
-          <tr><td>Electronegativity</td><td>Increases</td><td>Decreases</td></tr>
-          <tr><td>Metallic character</td><td>Decreases</td><td>Increases</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="callout warn">
-      <span class="callout-icon">⚠️</span>
-      <span class="callout-text"><strong>Watch out:</strong> There are dips in 1st ionisation energy trend — Be→B (2s→2p sub-shell drop) and N→O (paired electrons in 2p repel). You must be able to explain both anomalies.</span>
+    <div class="callout core">
+      <span class="callout-icon">🔬</span>
+      <span class="callout-text"><strong>Core Practical 2 — Viscosity using a falling ball:</strong> Drop a ball bearing through oil. Measure terminal velocity using a ruler and stopwatch (mark equal time intervals on tube). η = (2r²g(ρ_ball − ρ_fluid))/(9v). Sources of error: ball not reaching terminal velocity before timing zone, parallax in reading position.</span>
     </div>
 
     <div class="callout exam">
       <span class="callout-icon">⭐</span>
-      <span class="callout-text"><strong>Common exam question:</strong> Explain why the first ionisation energy of oxygen is lower than that of nitrogen. Nitrogen has a half-filled 2p sub-shell (3 unpaired electrons) which is extra stable. Oxygen has a paired electron in one 2p orbital — the electron-electron repulsion makes it easier to remove.</span>
+      <span class="callout-text"><strong>Exam tip:</strong> Newton's 3rd Law pairs must be: same type of force, equal magnitude, opposite direction, acting on different objects. "The floor pushes up on the book" and "the book pushes down on the floor" — both are contact/normal forces.</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- S4: MOMENTUM & IMPULSE                 -->
+  <!-- ══════════════════════════════════════ -->
+  <section class="topic-section" id="s4">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Momentum &amp; Impulse</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="def">
+        <div class="def-term">Momentum (p)</div>
+        <div class="def-text">p = mv. Vector quantity. SI unit: kg m s⁻¹. Always has the same direction as velocity.</div>
+      </div>
+      <div class="def">
+        <div class="def-term">Impulse (J)</div>
+        <div class="def-text">J = FΔt = Δp. The change in momentum. SI unit: N s = kg m s⁻¹. Equal to the area under a force–time graph.</div>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title">Key Equations</div>
+      <div class="equation-box">
+        <span class="eq-label">Momentum</span>
+        <span class="eq-formula">p = mv</span>
+        <span class="eq-units">kg m s⁻¹</span>
+      </div>
+      <div class="equation-box">
+        <span class="eq-label">Newton's 2nd Law</span>
+        <span class="eq-formula">F = Δp / Δt = d(mv)/dt</span>
+        <span class="eq-units">N</span>
+      </div>
+      <div class="equation-box">
+        <span class="eq-label">Impulse</span>
+        <span class="eq-formula">J = FΔt = mv − mu</span>
+        <span class="eq-units">N s</span>
+      </div>
+    </div>
+
+    <div class="card amber">
+      <div class="card-title">Conservation of Momentum</div>
+      <ul class="check-list">
+        <li>In a <strong>closed system</strong> (no external forces), total momentum is conserved.</li>
+        <li>m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂</li>
+        <li><strong>Elastic collision:</strong> both momentum and kinetic energy conserved. Objects bounce apart.</li>
+        <li><strong>Inelastic collision:</strong> momentum conserved but kinetic energy is lost (to heat, sound, deformation). Objects may stick together.</li>
+        <li><strong>Perfectly inelastic:</strong> objects stick together → move with same velocity after.</li>
+        <li>Explosions: total initial momentum = 0 → two objects move with equal and opposite momenta.</li>
+      </ul>
+    </div>
+
+    <div class="callout tip">
+      <span class="callout-icon">💡</span>
+      <span class="callout-text"><strong>Checking elastic/inelastic:</strong> Calculate KE before (½m₁u₁² + ½m₂u₂²) and after (½m₁v₁² + ½m₂v₂²). If KE is conserved → elastic. If KE is lost → inelastic. Momentum must always be conserved in both cases.</span>
+    </div>
+
+    <div class="callout exam">
+      <span class="callout-icon">⭐</span>
+      <span class="callout-text"><strong>Exam tip:</strong> Impulse = area under F–t graph. If the force varies, estimate the area by counting squares or using the trapezoid rule. The unit N s is equivalent to kg m s⁻¹ — you may use either.</span>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════ -->
+  <!-- S5: WORK, ENERGY & POWER               -->
+  <!-- ══════════════════════════════════════ -->
+  <section class="topic-section" id="s5">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Work, Energy &amp; Power</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title">Key Equations</div>
+      <div class="equation-box">
+        <span class="eq-label">Work done</span>
+        <span class="eq-formula">W = Fs cos θ</span>
+        <span class="eq-units">J (Joules)</span>
+      </div>
+      <div class="equation-box">
+        <span class="eq-label">Kinetic energy</span>
+        <span class="eq-formula">Eₖ = ½mv²</span>
+        <span class="eq-units">J</span>
+      </div>
+      <div class="equation-box">
+        <span class="eq-label">Gravitational PE</span>
+        <span class="eq-formula">Eₚ = mgh</span>
+        <span class="eq-units">J</span>
+      </div>
+      <div class="equation-box">
+        <span class="eq-label">Power</span>
+        <span class="eq-formula">P = W/t = Fv</span>
+        <span class="eq-units">W (Watts)</span>
+      </div>
+      <div class="equation-box">
+        <span class="eq-label">Efficiency</span>
+        <span class="eq-formula">η = useful output / total input × 100%</span>
+        <span class="eq-units">%</span>
+      </div>
+    </div>
+
+    <div class="card green">
+      <div class="card-title">Work–Energy Theorem &amp; Conservation</div>
+      <ul class="check-list">
+        <li>The <strong>work–energy theorem</strong>: net work done on an object = change in kinetic energy.</li>
+        <li>W_net = ΔEₖ = ½mv² − ½mu²</li>
+        <li>The <strong>principle of conservation of energy</strong>: energy cannot be created or destroyed, only transferred between forms.</li>
+        <li>In free fall (no air resistance): loss in Eₚ = gain in Eₖ → mgh = ½mv² → v = √(2gh)</li>
+        <li>In the presence of friction/drag: Eₚ lost = Eₖ gained + heat generated</li>
+      </ul>
+    </div>
+
+    <div class="card amber">
+      <div class="card-title">Work Done Against a Force</div>
+      <ul class="check-list">
+        <li>θ is the angle between the force and the direction of displacement.</li>
+        <li>If force is parallel to motion (θ = 0°): W = Fs (maximum work)</li>
+        <li>If force is perpendicular to motion (θ = 90°): W = 0 (no work done)</li>
+        <li>Work done = area under a force–displacement graph.</li>
+        <li>Power = rate of doing work = rate of energy transfer</li>
+        <li>P = Fv when force and velocity are parallel.</li>
+      </ul>
+    </div>
+
+    <div class="callout exam">
+      <span class="callout-icon">⭐</span>
+      <span class="callout-text"><strong>Efficiency exam tip:</strong> Always express efficiency as a decimal (0 to 1) or percentage. "Useful output" means the intended form of energy — e.g. for a motor, mechanical KE is useful; heat is wasted. An efficiency of 1 (100%) is impossible in a real system.</span>
     </div>
 
     <!-- QUIZ 2 -->
     <div class="quiz-section" id="q2">
       <div class="quiz-header">
-        <span class="quiz-title">Quiz 2 — Atomic Structure &amp; the Periodic Table</span>
+        <span class="quiz-title">Quiz 2 — Forces, Newton's Laws &amp; Momentum</span>
         <span class="quiz-meta" id="q2-meta">10 questions</span>
       </div>
-      <div class="quiz-body" id="q2-body">
+      <div class="quiz-body">
         <div class="quiz-prog-bg"><div class="quiz-prog-fill" id="q2-prog"></div></div>
         <div id="q2-content"></div>
         <div class="q-score" id="q2-score">
@@ -470,132 +608,14 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- ════════════════════════════════════ -->
-  <!-- SECTION 3: BONDING & STRUCTURE -->
-  <!-- ════════════════════════════════════ -->
-  <section class="topic-section" id="s3">
-    <div class="section-header">
-      <span class="section-num">03</span>
-      <h2 class="section-title">Bonding &amp; Structure</h2>
-      <div class="section-divider"></div>
-    </div>
-
-    <div class="prose">
-      <p>The properties of a substance are largely determined by its type of bonding and the structure that results. There are three main types of chemical bond: ionic, covalent, and metallic.</p>
-    </div>
-
-    <div class="grid-3">
-      <div class="bond-card">
-        <div class="bond-name" style="color:var(--amber)">Ionic</div>
-        <svg class="bond-svg" width="80" height="60" viewBox="0 0 80 60">
-          <circle cx="25" cy="30" r="18" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
-          <text x="25" y="34" text-anchor="middle" font-size="11" fill="#f59e0b">Na⁺</text>
-          <circle cx="58" cy="30" r="20" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
-          <text x="58" y="34" text-anchor="middle" font-size="11" fill="#60a5fa">Cl⁻</text>
-        </svg>
-        <div class="bond-desc">Transfer of electrons from metal to non-metal. Forms a lattice of oppositely charged ions.</div>
-      </div>
-      <div class="bond-card">
-        <div class="bond-name" style="color:var(--accent)">Covalent</div>
-        <svg class="bond-svg" width="80" height="60" viewBox="0 0 80 60">
-          <circle cx="28" cy="30" r="16" fill="none" stroke="#4f9cf9" stroke-width="1.5"/>
-          <circle cx="52" cy="30" r="16" fill="none" stroke="#4f9cf9" stroke-width="1.5"/>
-          <circle cx="34" cy="26" r="3" fill="#4f9cf9"/>
-          <circle cx="46" cy="26" r="3" fill="#4f9cf9"/>
-          <text x="40" y="50" text-anchor="middle" font-size="9" fill="#7a84a0">shared pair</text>
-        </svg>
-        <div class="bond-desc">Sharing of electron pair(s) between non-metals. Can be single, double, or triple bonds.</div>
-      </div>
-      <div class="bond-card">
-        <div class="bond-name" style="color:var(--green)">Metallic</div>
-        <svg class="bond-svg" width="80" height="60" viewBox="0 0 80 60">
-          <circle cx="20" cy="20" r="8" fill="none" stroke="#22c55e" stroke-width="1.2"/>
-          <circle cx="40" cy="20" r="8" fill="none" stroke="#22c55e" stroke-width="1.2"/>
-          <circle cx="60" cy="20" r="8" fill="none" stroke="#22c55e" stroke-width="1.2"/>
-          <circle cx="30" cy="38" r="8" fill="none" stroke="#22c55e" stroke-width="1.2"/>
-          <circle cx="50" cy="38" r="8" fill="none" stroke="#22c55e" stroke-width="1.2"/>
-          <circle cx="18" cy="27" r="2.5" fill="#22c55e" opacity=".6"/>
-          <circle cx="40" cy="30" r="2.5" fill="#22c55e" opacity=".6"/>
-          <circle cx="62" cy="27" r="2.5" fill="#22c55e" opacity=".6"/>
-        </svg>
-        <div class="bond-desc">Delocalised electrons move freely through a lattice of positive metal ions.</div>
-      </div>
-    </div>
-
-    <div class="card amber">
-      <div class="card-title">Ionic Bonding</div>
-      <ul class="check-list">
-        <li>Forms between metals and non-metals with large electronegativity difference.</li>
-        <li>Ions arrange in a <strong>giant ionic lattice</strong> held by strong electrostatic attractions in all directions.</li>
-        <li>High melting/boiling points; conduct electricity when molten or dissolved (ions free to move).</li>
-        <li>Generally soluble in polar solvents (water); insoluble in non-polar solvents.</li>
-      </ul>
-    </div>
-
-    <div class="card blue">
-      <div class="card-title">Covalent Bonding &amp; VSEPR</div>
-      <ul class="check-list">
-        <li>Bond length decreases and bond strength increases: single → double → triple.</li>
-        <li><strong>VSEPR theory:</strong> electron pairs repel and adopt positions that minimise repulsion.</li>
-        <li>Lone pair–lone pair repulsion > lone pair–bond pair > bond pair–bond pair.</li>
-      </ul>
-      <table class="data-table" style="margin-top:1rem">
-        <thead><tr><th>Bond pairs</th><th>Lone pairs</th><th>Shape</th><th>Bond angle</th><th>Example</th></tr></thead>
-        <tbody>
-          <tr><td>4</td><td>0</td><td>Tetrahedral</td><td>109.5°</td><td>CH₄</td></tr>
-          <tr><td>3</td><td>1</td><td>Trigonal pyramidal</td><td>107°</td><td>NH₃</td></tr>
-          <tr><td>2</td><td>2</td><td>Bent / V-shaped</td><td>104.5°</td><td>H₂O</td></tr>
-          <tr><td>3</td><td>0</td><td>Trigonal planar</td><td>120°</td><td>BF₃</td></tr>
-          <tr><td>2</td><td>0</td><td>Linear</td><td>180°</td><td>CO₂</td></tr>
-          <tr><td>5</td><td>0</td><td>Trigonal bipyramidal</td><td>90°/120°</td><td>PCl₅</td></tr>
-          <tr><td>6</td><td>0</td><td>Octahedral</td><td>90°</td><td>SF₆</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="card purple">
-      <div class="card-title">Intermolecular Forces</div>
-      <table class="data-table">
-        <thead><tr><th>Force</th><th>Description</th><th>Relative strength</th></tr></thead>
-        <tbody>
-          <tr><td><strong>London dispersion</strong></td><td>Temporary dipoles due to uneven electron distribution. Present in ALL molecules. Increases with Mᵣ and surface area.</td><td>Weakest</td></tr>
-          <tr><td><strong>Permanent dipole–dipole</strong></td><td>Between polar molecules (with permanent dipoles due to electronegativity difference and asymmetric shape).</td><td>Moderate</td></tr>
-          <tr><td><strong>Hydrogen bonding</strong></td><td>Between H bonded to F, O, or N and a lone pair on F, O, or N of a neighbouring molecule. Requires δ+ H····:X.</td><td>Strongest IMF</td></tr>
-        </tbody>
-      </table>
-      <div class="callout tip" style="margin-top:1rem;margin-bottom:0">
-        <span class="callout-icon">💡</span>
-        <span class="callout-text">Water's unusually high boiling point (100°C vs H₂S at −60°C) is explained by its extensive hydrogen bonding network — each water molecule can form up to 4 H-bonds.</span>
-      </div>
-    </div>
-
-    <div class="card teal">
-      <div class="card-title">Structures &amp; Physical Properties</div>
-      <table class="data-table">
-        <thead><tr><th>Structure</th><th>Bonding</th><th>m.p./b.p.</th><th>Conductivity</th><th>Examples</th></tr></thead>
-        <tbody>
-          <tr><td>Giant ionic</td><td>Ionic</td><td>High</td><td>Only when molten/dissolved</td><td>NaCl, MgO</td></tr>
-          <tr><td>Giant covalent</td><td>Covalent</td><td>Very high</td><td>Usually none (except graphite)</td><td>Diamond, SiO₂</td></tr>
-          <tr><td>Giant metallic</td><td>Metallic</td><td>High</td><td>Yes (solid &amp; liquid)</td><td>Fe, Cu, Al</td></tr>
-          <tr><td>Simple molecular</td><td>IMFs</td><td>Low</td><td>None (usually)</td><td>I₂, CO₂, H₂O</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="callout exam">
-      <span class="callout-icon">⭐</span>
-      <span class="callout-text"><strong>Graphite vs Diamond:</strong> Diamond — each C bonded to 4 others in tetrahedral giant covalent lattice; very hard; non-conductor. Graphite — each C bonded to 3 others in layers; delocalised electrons between layers conduct; layers slide (lubricant); soft.</span>
-    </div>
 
     <!-- QUIZ 3 -->
-    <div class="quiz-section" id="q3">
+    <div class="quiz-section" id="q3" style="margin-top:1.5rem">
       <div class="quiz-header">
-        <span class="quiz-title">Quiz 3 — Bonding &amp; Structure</span>
+        <span class="quiz-title">Quiz 3 — Work, Energy &amp; Power</span>
         <span class="quiz-meta" id="q3-meta">10 questions</span>
       </div>
-      <div class="quiz-body" id="q3-body">
+      <div class="quiz-body">
         <div class="quiz-prog-bg"><div class="quiz-prog-fill" id="q3-prog"></div></div>
         <div id="q3-content"></div>
         <div class="q-score" id="q3-score">
@@ -609,176 +629,167 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-
     </div>
   </section>
 
-  <!-- ════════════════════════════════════ -->
-  <!-- SECTION 4: INTRODUCTORY ORGANIC & ALKANES -->
-  <!-- ════════════════════════════════════ -->
-  <section class="topic-section" id="s4">
+  <!-- ══════════════════════════════════════ -->
+  <!-- S6: MATERIALS                          -->
+  <!-- ══════════════════════════════════════ -->
+  <section class="topic-section" id="s6">
     <div class="section-header">
-      <span class="section-num">04</span>
-      <h2 class="section-title">Introductory Organic Chemistry &amp; Alkanes</h2>
+      <span class="section-num">06</span>
+      <h2 class="section-title">Materials</h2>
       <div class="section-divider"></div>
     </div>
 
     <div class="prose">
-      <p>Organic chemistry is the study of carbon-containing compounds. Carbon forms four bonds and can create long chains, branches, and rings — the basis for the enormous variety of organic molecules.</p>
-    </div>
-
-    <div class="card blue">
-      <div class="card-title">Organic Nomenclature — Key Terms</div>
-      <table class="data-table">
-        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
-        <tbody>
-          <tr><td>Homologous series</td><td>A series of compounds with the same functional group, same general formula, and properties that vary gradually. Each member differs by CH₂.</td></tr>
-          <tr><td>Functional group</td><td>The atom or group responsible for the characteristic reactions of the molecule.</td></tr>
-          <tr><td>Structural isomers</td><td>Compounds with the same molecular formula but different structural arrangements of atoms.</td></tr>
-          <tr><td>Saturated</td><td>Contains only single C–C bonds; no double or triple bonds.</td></tr>
-          <tr><td>Unsaturated</td><td>Contains at least one C=C or C≡C bond.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="card amber">
-      <div class="card-title">Alkanes — CₙH₂ₙ₊₂</div>
-      <ul class="check-list">
-        <li>Saturated hydrocarbons; only C–C and C–H single bonds.</li>
-        <li>General formula: <strong>CₙH₂ₙ₊₂</strong></li>
-        <li>Boiling point increases with chain length (more London forces) and decreases with branching (less surface contact area).</li>
-        <li>Largely unreactive due to strong, non-polar C–H and C–C bonds.</li>
-      </ul>
-      <table class="data-table" style="margin-top:0.75rem">
-        <thead><tr><th>n</th><th>Name</th><th>Formula</th><th>State (RTP)</th></tr></thead>
-        <tbody>
-          <tr><td>1</td><td>Methane</td><td>CH₄</td><td>Gas</td></tr>
-          <tr><td>2</td><td>Ethane</td><td>C₂H₆</td><td>Gas</td></tr>
-          <tr><td>3</td><td>Propane</td><td>C₃H₈</td><td>Gas</td></tr>
-          <tr><td>4</td><td>Butane</td><td>C₄H₁₀</td><td>Gas</td></tr>
-          <tr><td>5</td><td>Pentane</td><td>C₅H₁₂</td><td>Liquid</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="card coral">
-      <div class="card-title">Free Radical Substitution (FRS)</div>
-      <div class="prose"><p>The reaction of alkanes with halogens in the presence of <strong>UV light</strong> or high temperature.</p></div>
-      <ul class="check-list">
-        <li><strong>Initiation:</strong> Cl₂ → 2Cl• &nbsp;(UV light breaks Cl–Cl bond homolytically)</li>
-        <li><strong>Propagation (×n):</strong><br>
-          &nbsp;&nbsp;Cl• + CH₄ → CH₃• + HCl<br>
-          &nbsp;&nbsp;CH₃• + Cl₂ → CH₃Cl + Cl•</li>
-        <li><strong>Termination:</strong> any two radicals combine:<br>
-          &nbsp;&nbsp;2Cl• → Cl₂ &nbsp;|&nbsp; Cl• + CH₃• → CH₃Cl &nbsp;|&nbsp; 2CH₃• → C₂H₆</li>
-        <li>The reaction produces a <strong>mixture of products</strong> (mono-, di-, tri-substituted etc.) — makes it unselective.</li>
-        <li>Curly arrows represent movement of <strong>one electron</strong> (fish-hook arrow •→) in radical mechanisms.</li>
-      </ul>
-    </div>
-
-    <div class="card green">
-      <div class="card-title">Combustion of Alkanes</div>
-      <ul class="check-list">
-        <li><strong>Complete combustion:</strong> CₙH₂ₙ₊₂ + excess O₂ → CO₂ + H₂O (blue flame)</li>
-        <li><strong>Incomplete combustion:</strong> limited O₂ → CO and/or C (soot) produced</li>
-        <li>Alkanes are the main components of fossil fuels (crude oil fractions).</li>
-        <li>Cracking breaks large alkanes into smaller alkanes + alkenes using heat and/or a catalyst.</li>
-      </ul>
-    </div>
-
-    <div class="callout exam">
-      <span class="callout-icon">⭐</span>
-      <span class="callout-text"><strong>Mechanism question:</strong> You must draw the full mechanism for FRS showing fish-hook arrows for each radical step, identify the stage (initiation/propagation/termination), and be able to name each intermediate and product.</span>
-    </div>
-  </section>
-
-  <!-- ════════════════════════════════════ -->
-  <!-- SECTION 5: ALKENES -->
-  <!-- ════════════════════════════════════ -->
-  <section class="topic-section" id="s5">
-    <div class="section-header">
-      <span class="section-num">05</span>
-      <h2 class="section-title">Alkenes</h2>
-      <div class="section-divider"></div>
-    </div>
-
-    <div class="prose">
-      <p>Alkenes are unsaturated hydrocarbons containing at least one C=C double bond. The double bond consists of a <strong>sigma (σ) bond</strong> and a <strong>pi (π) bond</strong>, making alkenes much more reactive than alkanes.</p>
+      <p>This topic covers the mechanical properties of solid materials — how they deform under stress, and how to measure and interpret stress–strain behaviour.</p>
     </div>
 
     <div class="grid-2">
       <div class="def">
-        <div class="def-term">General formula</div>
-        <div class="def-text">CₙH₂ₙ for non-cyclic alkenes with one double bond.</div>
+        <div class="def-term">Tensile Stress (σ)</div>
+        <div class="def-text">σ = F/A. Force per unit cross-sectional area. Unit: Pa (N m⁻²).</div>
       </div>
       <div class="def">
-        <div class="def-term">σ (sigma) bond</div>
-        <div class="def-text">Formed by end-on overlap of orbitals along the internuclear axis. Can rotate freely.</div>
+        <div class="def-term">Tensile Strain (ε)</div>
+        <div class="def-text">ε = ΔL/L₀. Extension divided by original length. Dimensionless (no unit).</div>
       </div>
       <div class="def">
-        <div class="def-term">π (pi) bond</div>
-        <div class="def-text">Formed by sideways overlap of p-orbitals above and below the plane. Restricts rotation → gives rise to E/Z isomerism.</div>
+        <div class="def-term">Young Modulus (E)</div>
+        <div class="def-text">E = σ/ε = (F/A)/(ΔL/L₀). Measure of stiffness of a material. Unit: Pa (N m⁻²).</div>
       </div>
       <div class="def">
-        <div class="def-term">E/Z Isomerism</div>
-        <div class="def-text">Occurs when each carbon of the C=C has two different groups attached. E (entgegen) = higher priority groups on opposite sides. Z (zusammen) = same side. Priority by atomic number (Cahn-Ingold-Prelog).</div>
+        <div class="def-term">Hooke's Law</div>
+        <div class="def-text">F = kx. Force is proportional to extension, up to the limit of proportionality. k = spring constant (N m⁻¹).</div>
       </div>
     </div>
 
     <div class="card blue">
-      <div class="card-title">Electrophilic Addition — The Key Reaction Type</div>
-      <div class="prose"><p>The electron-rich π bond attacks electrophiles (electron-deficient species). The double bond opens and new atoms are added across it.</p></div>
-      <table class="data-table">
-        <thead><tr><th>Reagent</th><th>Conditions</th><th>Product</th><th>Mechanism</th></tr></thead>
-        <tbody>
-          <tr><td>HBr (or HCl)</td><td>Room temp, no catalyst</td><td>Bromoalkane (haloalkane)</td><td>Electrophilic addition</td></tr>
-          <tr><td>Br₂ (bromine water)</td><td>Room temp, no catalyst</td><td>Dibromoalkane</td><td>Electrophilic addition</td></tr>
-          <tr><td>H₂O (steam)</td><td>300°C, 60 atm, H₃PO₄ catalyst</td><td>Alcohol</td><td>Electrophilic addition</td></tr>
-          <tr><td>H₂</td><td>150°C, Ni catalyst</td><td>Alkane</td><td>Catalytic hydrogenation</td></tr>
-          <tr><td>KMnO₄ (aq)</td><td>Cold, acidified</td><td>Diol</td><td>Oxidation</td></tr>
-        </tbody>
-      </table>
+      <div class="card-title">Key Equations</div>
+      <div class="equation-box">
+        <span class="eq-label">Hooke's Law</span>
+        <span class="eq-formula">F = kx</span>
+        <span class="eq-units">N</span>
+      </div>
+      <div class="equation-box">
+        <span class="eq-label">Stress</span>
+        <span class="eq-formula">σ = F / A</span>
+        <span class="eq-units">Pa</span>
+      </div>
+      <div class="equation-box">
+        <span class="eq-label">Strain</span>
+        <span class="eq-formula">ε = ΔL / L₀</span>
+        <span class="eq-units">no unit</span>
+      </div>
+      <div class="equation-box">
+        <span class="eq-label">Young modulus</span>
+        <span class="eq-formula">E = σ / ε = (FL₀) / (AΔL)</span>
+        <span class="eq-units">Pa</span>
+      </div>
+      <div class="equation-box">
+        <span class="eq-label">Elastic PE in spring</span>
+        <span class="eq-formula">Eₑ = ½Fx = ½kx²</span>
+        <span class="eq-units">J</span>
+      </div>
     </div>
 
     <div class="card amber">
-      <div class="card-title">Markovnikov's Rule &amp; Carbocation Stability</div>
+      <div class="card-title">Stress–Strain Graph (Metal Wire)</div>
+      <div class="diagram-box">
+        <svg viewBox="0 0 340 220" width="340" height="220" xmlns="http://www.w3.org/2000/svg">
+          <!-- axes -->
+          <line x1="50" y1="190" x2="310" y2="190" stroke="#2e3650" stroke-width="2"/>
+          <line x1="50" y1="190" x2="50" y2="20" stroke="#2e3650" stroke-width="2"/>
+          <!-- axis labels -->
+          <text x="170" y="212" text-anchor="middle" font-size="12" fill="#6b779a" font-family="monospace">Strain (ε)</text>
+          <text x="18" y="110" text-anchor="middle" font-size="12" fill="#6b779a" font-family="monospace" transform="rotate(-90,18,110)">Stress (σ)</text>
+          <!-- curve: linear region -->
+          <polyline points="50,190 130,120" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <!-- curve: non-linear to UTS -->
+          <path d="M130,120 Q175,75 210,60 Q240,50 265,55" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+          <!-- fracture drop -->
+          <path d="M265,55 Q280,70 295,110" fill="none" stroke="#f87171" stroke-width="2" stroke-dasharray="5,3"/>
+          <!-- key points -->
+          <circle cx="130" cy="120" r="4" fill="#fbbf24"/>
+          <circle cx="155" cy="100" r="4" fill="#34d399"/>
+          <circle cx="265" cy="55" r="4" fill="#f87171"/>
+          <circle cx="295" cy="110" r="4" fill="#a78bfa"/>
+          <!-- point labels -->
+          <text x="120" y="113" font-size="10" fill="#fbbf24" font-family="monospace">P</text>
+          <text x="158" y="93" font-size="10" fill="#34d399" font-family="monospace">E</text>
+          <text x="268" y="48" font-size="10" fill="#f87171" font-family="monospace">UTS</text>
+          <text x="297" y="107" font-size="10" fill="#a78bfa" font-family="monospace">F</text>
+          <!-- legend -->
+          <circle cx="60" cy="35" r="4" fill="#fbbf24"/>
+          <text x="68" y="39" font-size="10" fill="#fbbf24" font-family="monospace">P = limit of proportionality</text>
+          <circle cx="60" cy="52" r="4" fill="#34d399"/>
+          <text x="68" y="56" font-size="10" fill="#34d399" font-family="monospace">E = elastic limit</text>
+          <circle cx="60" cy="69" r="4" fill="#f87171"/>
+          <text x="68" y="73" font-size="10" fill="#f87171" font-family="monospace">UTS = ultimate tensile stress</text>
+          <circle cx="60" cy="86" r="4" fill="#a78bfa"/>
+          <text x="68" y="90" font-size="10" fill="#a78bfa" font-family="monospace">F = fracture point</text>
+        </svg>
+      </div>
       <ul class="check-list">
-        <li>When HX adds to an unsymmetrical alkene, the H goes to the carbon with <strong>more hydrogens</strong> already attached.</li>
-        <li>This is because the more substituted carbocation is more stable (more alkyl groups donate electrons → stabilise the positive charge).</li>
-        <li><strong>Stability order:</strong> tertiary &gt; secondary &gt; primary carbocation</li>
-        <li>The major product forms via the more stable carbocation intermediate.</li>
-      </ul>
-    </div>
-
-    <div class="card coral">
-      <div class="card-title">Mechanism: Electrophilic Addition of HBr to Ethene</div>
-      <ul class="check-list">
-        <li><strong>Step 1:</strong> The π electrons of C=C attack the δ+ H of HBr. A C–H bond forms, Br⁻ leaves as HBr breaks heterolytically. A carbocation intermediate is formed.</li>
-        <li><strong>Step 2:</strong> Br⁻ attacks the carbocation. A C–Br bond forms.</li>
-        <li>Overall: CH₂=CH₂ + HBr → CH₃CH₂Br (bromoethane)</li>
-        <li>Draw with <strong>curly arrows</strong> (representing electron pair movement) from π bond → H, and from Br⁻ → carbocation.</li>
+        <li><strong>0 → P (limit of proportionality):</strong> Stress ∝ strain. Hooke's Law obeyed. Young modulus = gradient.</li>
+        <li><strong>P → E (elastic limit):</strong> No longer proportional but still elastic — returns to original shape when load removed.</li>
+        <li><strong>E → UTS:</strong> Plastic deformation — permanent change in shape. Material yields.</li>
+        <li><strong>UTS (ultimate tensile stress):</strong> Maximum stress the material can withstand.</li>
+        <li><strong>UTS → F:</strong> Necking occurs — cross-section narrows. Fracture point F.</li>
       </ul>
     </div>
 
     <div class="card green">
-      <div class="card-title">Test for Alkenes + Polymerisation</div>
+      <div class="card-title">Elastic vs Plastic Deformation</div>
+      <table class="data-table">
+        <thead><tr><th>Type</th><th>Description</th><th>Returns to original shape?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Elastic</strong></td><td>Bonds stretch but atoms do not move past each other. Energy stored as elastic PE.</td><td>Yes — fully</td></tr>
+          <tr><td><strong>Plastic</strong></td><td>Atoms slip past each other permanently. Energy dissipated as heat.</td><td>No — permanent deformation</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card purple">
+      <div class="card-title">Comparing Materials</div>
+      <table class="data-table">
+        <thead><tr><th>Property</th><th>Description</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>Stiff</td><td>High Young modulus — large stress for small strain</td><td>Steel, diamond</td></tr>
+          <tr><td>Strong</td><td>High UTS — can withstand large stress before fracture</td><td>Steel</td></tr>
+          <tr><td>Ductile</td><td>Large plastic region — can be drawn into wires</td><td>Copper, gold</td></tr>
+          <tr><td>Brittle</td><td>Little or no plastic region — fractures suddenly after elastic region</td><td>Glass, ceramics</td></tr>
+          <tr><td>Elastic</td><td>Returns to original shape after deformation</td><td>Rubber, steel (below elastic limit)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card teal">
+      <div class="card-title">Core Practical 3 — Young Modulus of a Wire</div>
       <ul class="check-list">
-        <li>Add <strong>bromine water</strong> — alkenes decolourise it from orange-brown to colourless (dibromoalkane forms). Alkanes do not react.</li>
-        <li>Add <strong>acidified KMnO₄</strong> — alkenes turn it from purple to colourless.</li>
-        <li><strong>Addition polymerisation:</strong> many alkene monomers join to form a long chain polymer (e.g. ethene → poly(ethene)).</li>
-        <li>Repeat unit is shown in brackets with a subscript n: —[CH₂–CH₂]ₙ—</li>
-        <li>Draw from monomer by opening the double bond and showing the repeat unit with bonds at each end.</li>
+        <li>Apparatus: long wire clamped at top, masses hung from bottom. Measure extension with a ruler/vernier scale; measure diameter with a micrometer (take multiple readings, average).</li>
+        <li>Calculate A = πr² (use radius, not diameter).</li>
+        <li>Plot stress against strain; gradient = Young modulus E.</li>
+        <li>Long, thin wire → larger extension → more accurate readings.</li>
+        <li>Sources of error: wire not uniform (measure diameter at multiple points), parallax when reading extension, zero error on micrometer.</li>
       </ul>
+    </div>
+
+    <div class="callout warn">
+      <span class="callout-icon">⚠️</span>
+      <span class="callout-text"><strong>Common mistake:</strong> Stress uses cross-sectional area A = πr², NOT πd². Always halve the diameter to get the radius before squaring. Also, Young modulus applies only in the linear (Hooke's Law) region of the stress–strain graph.</span>
     </div>
 
     <div class="callout exam">
       <span class="callout-icon">⭐</span>
-      <span class="callout-text"><strong>E/Z exam tip:</strong> To assign E or Z, use CIP priority rules — higher atomic number = higher priority at each carbon. If both higher-priority groups are on the same side → Z. Opposite sides → E. Note: E/Z is not the same as cis/trans (though often the same for simple cases).</span>
+      <span class="callout-text"><strong>Energy stored in a stretched wire:</strong> Area under the F–x graph (or σ–ε graph × volume). For a spring obeying Hooke's Law: E = ½kx² = ½Fx. This energy is stored as elastic potential energy and fully recovered on unloading (within elastic limit).</span>
     </div>
 
     <!-- QUIZ 4 -->
     <div class="quiz-section" id="q4">
       <div class="quiz-header">
-        <span class="quiz-title">Quiz 4 — Organic Chemistry &amp; Alkenes</span>
+        <span class="quiz-title">Quiz 4 — Materials</span>
         <span class="quiz-meta" id="q4-meta">10 questions</span>
       </div>
-      <div class="quiz-body" id="q4-body">
+      <div class="quiz-body">
         <div class="quiz-prog-bg"><div class="quiz-prog-fill" id="q4-prog"></div></div>
         <div id="q4-content"></div>
         <div class="q-score" id="q4-score">
@@ -795,76 +806,73 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-
 </main>
 </div>
 
-<!-- ─────────────────────── QUIZ ENGINE ─────────────────────── -->
 <script>
 const QUIZZES = {
-  q1: [
-    {q:"What is the molar mass of H₂SO₄?", opts:["49 g/mol","96 g/mol","98 g/mol","100 g/mol"], ans:2, exp:"H₂SO₄: 2(1) + 32 + 4(16) = 2 + 32 + 64 = 98 g/mol."},
-    {q:"How many moles are in 44 g of CO₂? (Mᵣ = 44)", opts:["0.5 mol","1.0 mol","2.0 mol","44 mol"], ans:1, exp:"n = m/M = 44/44 = 1.0 mol."},
-    {q:"What is the concentration (mol/dm³) of a solution containing 0.2 mol in 500 cm³?", opts:["0.1 mol/dm³","0.4 mol/dm³","0.5 mol/dm³","100 mol/dm³"], ans:1, exp:"500 cm³ = 0.5 dm³. c = n/V = 0.2/0.5 = 0.4 mol/dm³."},
-    {q:"At RTP, what volume does 2 mol of an ideal gas occupy?", opts:["12 dm³","22.4 dm³","24 dm³","48 dm³"], ans:3, exp:"Molar volume at RTP = 24.0 dm³/mol. V = 2 × 24.0 = 48 dm³."},
-    {q:"A compound is 40% C, 6.67% H, 53.33% O. What is its empirical formula?", opts:["CH₂O","C₂H₄O₂","CHO","CH₃O"], ans:0, exp:"Moles: C = 40/12 = 3.33; H = 6.67/1 = 6.67; O = 53.33/16 = 3.33. Ratio = 1:2:1 → CH₂O."},
-    {q:"Which of the following is correct for atom economy?", opts:["(mass of desired product / mass of limiting reagent) × 100","(Mᵣ of desired product / sum of Mᵣ of all products) × 100","(actual yield / theoretical yield) × 100","(moles of product / moles of reactant) × 100"], ans:1, exp:"Atom economy = (Mᵣ of desired product / sum of Mᵣ of all products) × 100. It assesses how much of the reactant atoms end up in the desired product."},
-    {q:"0.5 mol of NaCl is dissolved to make 250 cm³ of solution. What is the concentration?", opts:["0.5 mol/dm³","1.0 mol/dm³","2.0 mol/dm³","0.125 mol/dm³"], ans:2, exp:"250 cm³ = 0.25 dm³. c = 0.5/0.25 = 2.0 mol/dm³."},
-    {q:"In the reaction: 2Mg + O₂ → 2MgO, what mass of MgO is produced from 4.8 g of Mg? (Mg = 24, O = 16)", opts:["4.0 g","8.0 g","12.0 g","16.0 g"], ans:1, exp:"Moles Mg = 4.8/24 = 0.2 mol. Moles MgO = 0.2 mol (1:1 ratio). Mass MgO = 0.2 × 40 = 8.0 g."},
-    {q:"Which state symbol represents an aqueous solution?", opts:["(s)","(l)","(g)","(aq)"], ans:3, exp:"(aq) denotes a substance dissolved in water (aqueous solution)."},
-    {q:"What is the volume (at RTP) of 3.2 g of SO₂? (Mᵣ = 64)", opts:["1.2 dm³","12 dm³","24 dm³","1.2 cm³"], ans:0, exp:"n = 3.2/64 = 0.05 mol. V = 0.05 × 24.0 = 1.2 dm³."}
+  q1:[
+    {q:"Which of the following is a vector quantity?",opts:["Speed","Temperature","Kinetic energy","Displacement"],ans:3,exp:"Displacement has both magnitude and direction — it is a vector. Speed, temperature and kinetic energy are scalars (magnitude only)."},
+    {q:"A force of 40 N acts at 30° to the horizontal. What is its horizontal component?",opts:["20 N","34.6 N","40 N","46.2 N"],ans:1,exp:"Horizontal component = F cos θ = 40 × cos 30° = 40 × 0.866 = 34.6 N."},
+    {q:"A car accelerates uniformly from 10 m s⁻¹ to 30 m s⁻¹ in 5 s. What is the acceleration?",opts:["2 m s⁻²","4 m s⁻²","6 m s⁻²","8 m s⁻²"],ans:1,exp:"a = (v − u)/t = (30 − 10)/5 = 20/5 = 4 m s⁻²."},
+    {q:"Which SUVAT equation does not contain displacement s?",opts:["v = u + at","s = ut + ½at²","v² = u² + 2as","s = ½(u+v)t"],ans:0,exp:"v = u + at contains only v, u, a, and t — no displacement s."},
+    {q:"What does the gradient of a velocity–time graph represent?",opts:["Displacement","Speed","Acceleration","Distance"],ans:2,exp:"Gradient of a v–t graph = Δv/Δt = acceleration."},
+    {q:"A ball is thrown horizontally at 15 m s⁻¹ from a cliff. How far does it travel horizontally in 3 s? (ignore air resistance)",opts:["5 m","15 m","30 m","45 m"],ans:3,exp:"Horizontal motion: s = vₓ × t = 15 × 3 = 45 m. Horizontal velocity is constant (no horizontal force)."},
+    {q:"A stone is dropped from rest. After 2 s, what is its speed? (g = 9.81 m s⁻²)",opts:["4.9 m s⁻¹","9.81 m s⁻¹","19.6 m s⁻¹","39.2 m s⁻¹"],ans:2,exp:"v = u + gt = 0 + 9.81 × 2 = 19.6 m s⁻¹."},
+    {q:"What does the area under a velocity–time graph represent?",opts:["Acceleration","Speed","Displacement","Force"],ans:2,exp:"Area under a v–t graph = displacement (distance if always in the same direction)."},
+    {q:"Two vectors of magnitude 3 N and 4 N act at right angles. What is the magnitude of their resultant?",opts:["1 N","5 N","7 N","12 N"],ans:1,exp:"Resultant = √(3² + 4²) = √(9 + 16) = √25 = 5 N (Pythagoras' theorem for perpendicular vectors)."},
+    {q:"A car travels 100 m with uniform acceleration from rest in 10 s. What is its acceleration?",opts:["1 m s⁻²","2 m s⁻²","5 m s⁻²","10 m s⁻²"],ans:1,exp:"Using s = ut + ½at²: 100 = 0 + ½ × a × 100 → a = 200/100 = 2 m s⁻²."}
   ],
-  q2: [
-    {q:"What is the electron configuration of a calcium atom (Z = 20)?", opts:["2,8,8,2","2,8,10","2,10,8","1s² 2s² 2p⁶ 3s² 3p⁶ 4p²"], ans:0, exp:"Ca: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² → simplified: 2,8,8,2."},
-    {q:"An atom X has 17 protons, 18 neutrons. What is its mass number?", opts:["17","18","35","36"], ans:2, exp:"Mass number = protons + neutrons = 17 + 18 = 35."},
-    {q:"Isotopes of the same element have the same...", opts:["mass number","number of neutrons","number of protons","number of neutrons and mass number"], ans:2, exp:"Isotopes have the same number of protons (same atomic number) but different numbers of neutrons."},
-    {q:"In a mass spectrometer, what quantity is measured to separate ions?", opts:["Charge only","Mass only","Mass-to-charge ratio (m/z)","Velocity only"], ans:2, exp:"Ions are deflected by a magnetic field based on their mass-to-charge ratio (m/z)."},
-    {q:"Why is the first ionisation energy of oxygen lower than that of nitrogen?", opts:["Oxygen has more protons","Oxygen's 2p electrons repel each other due to pairing","Nitrogen has a full outer shell","Oxygen has a larger atomic radius"], ans:1, exp:"N has three unpaired 2p electrons (extra stable half-filled sub-shell). In O, two electrons share a 2p orbital — their repulsion makes removal easier, lowering IE₁."},
-    {q:"Which of the following has the electron configuration [Ar] 3d⁶ 4s²?", opts:["Mn (Z=25)","Fe (Z=26)","Co (Z=27)","Ni (Z=28)"], ans:1, exp:"Fe (Z=26): 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ 4s² = [Ar] 3d⁶ 4s²."},
-    {q:"How many sub-shells are in the third shell (n = 3)?", opts:["1","2","3","4"], ans:2, exp:"n = 3 contains 3s, 3p, and 3d sub-shells — three sub-shells in total."},
-    {q:"What is the Aᵣ of chlorine if ³⁵Cl is 75% abundant and ³⁷Cl is 25% abundant?", opts:["35.0","35.5","36.0","36.5"], ans:1, exp:"Aᵣ = (75×35 + 25×37)/100 = (2625 + 925)/100 = 3550/100 = 35.5."},
-    {q:"Down Group 2, first ionisation energy...", opts:["Increases — more protons pulling electrons","Decreases — more shielding and greater atomic radius","Stays the same — same number of outer electrons","Increases — more electrons in total"], ans:1, exp:"Down a group, atomic radius increases and shielding increases, so the outer electron is less attracted to the nucleus — lower IE₁."},
-    {q:"The electron configuration of Fe³⁺ (Z = 26) is:", opts:["[Ar] 3d⁵ 4s²","[Ar] 3d⁵","[Ar] 3d⁶ 4s²","[Ar] 3d³ 4s²"], ans:1, exp:"Fe is [Ar] 3d⁶ 4s². When forming Fe³⁺, 4s electrons are removed first (2), then one 3d electron: [Ar] 3d⁵."}
+  q2:[
+    {q:"Newton's First Law states that an object will remain at rest or move at constant velocity unless...",opts:["it has kinetic energy","acted on by a resultant force","it is in a vacuum","it has zero momentum"],ans:1,exp:"Newton's 1st Law: an object stays in its current state of motion unless a net (resultant) force acts on it."},
+    {q:"A 5 kg object has a resultant force of 20 N acting on it. What is its acceleration?",opts:["0.25 m s⁻²","4 m s⁻²","15 m s⁻²","100 m s⁻²"],ans:1,exp:"F = ma → a = F/m = 20/5 = 4 m s⁻²."},
+    {q:"What is the momentum of a 1200 kg car travelling at 25 m s⁻¹?",opts:["48 kg m s⁻¹","1225 kg m s⁻¹","30 000 kg m s⁻¹","1 500 000 kg m s⁻¹"],ans:2,exp:"p = mv = 1200 × 25 = 30 000 kg m s⁻¹."},
+    {q:"In a perfectly inelastic collision, what is conserved?",opts:["Kinetic energy only","Both momentum and kinetic energy","Momentum only","Neither momentum nor kinetic energy"],ans:2,exp:"In any collision, momentum is always conserved (closed system). In a perfectly inelastic collision, KE is not conserved — it is lost to heat, sound, or deformation."},
+    {q:"A force of 50 N acts for 0.4 s on an object. What impulse is delivered?",opts:["0.008 N s","20 N s","50.4 N s","125 N s"],ans:1,exp:"Impulse = F × Δt = 50 × 0.4 = 20 N s."},
+    {q:"Which correctly describes a Newton's 3rd Law pair?",opts:["Two forces on the same object in opposite directions","Equal forces, same type, on different objects, opposite directions","Any two forces that balance each other","Weight and normal reaction on the same object"],ans:1,exp:"3rd Law pairs: equal magnitude, opposite direction, same type of force, acting on two different objects."},
+    {q:"At terminal velocity, which statement is correct?",opts:["Resultant force is at its maximum","Drag equals zero","Weight equals drag — zero net force","Acceleration is at its maximum"],ans:2,exp:"At terminal velocity, drag = weight (for a falling object), so resultant force = 0 and acceleration = 0. Constant velocity results."},
+    {q:"A 4 kg ball moving at 6 m s⁻¹ collides with a stationary 2 kg ball. They stick together. What is their combined velocity?",opts:["2 m s⁻¹","4 m s⁻¹","6 m s⁻¹","12 m s⁻¹"],ans:1,exp:"Conservation of momentum: 4×6 + 2×0 = (4+2)×v → 24 = 6v → v = 4 m s⁻¹."},
+    {q:"What does the area under a force–time graph represent?",opts:["Work done","Power","Impulse / change in momentum","Acceleration"],ans:2,exp:"Area under F–t graph = F × t = impulse = change in momentum (Δp)."},
+    {q:"A 2 kg object falls under gravity (g = 9.81 m s⁻²). What is its weight?",opts:["2 N","4.9 N","9.81 N","19.62 N"],ans:3,exp:"W = mg = 2 × 9.81 = 19.62 N ≈ 19.6 N."}
   ],
-  q3: [
-    {q:"Which type of bonding involves the transfer of electrons?", opts:["Covalent","Metallic","Ionic","Hydrogen"], ans:2, exp:"Ionic bonding involves the complete transfer of electrons from a metal to a non-metal, forming oppositely charged ions."},
-    {q:"What is the shape and bond angle of a water molecule?", opts:["Linear, 180°","Trigonal planar, 120°","Bent, 104.5°","Tetrahedral, 109.5°"], ans:2, exp:"Water has 2 bond pairs and 2 lone pairs. The lone pairs repel more → bond angle compressed to 104.5°, bent/V-shape."},
-    {q:"London dispersion forces increase with...", opts:["Decreasing molar mass","Increasing molar mass and surface area","Decreasing number of electrons","Increasing polarity only"], ans:1, exp:"London forces arise from temporary dipoles due to electron movement. More electrons (higher Mᵣ) and greater surface area = stronger London forces."},
-    {q:"Why does graphite conduct electricity but diamond does not?", opts:["Graphite is denser","Graphite has delocalised electrons between its layers; diamond has none","Graphite has ionic bonds","Diamond has free electrons"], ans:1, exp:"In graphite, each C forms 3 bonds, leaving one delocalised electron per carbon that can move and carry charge. In diamond all 4 electrons are used in C–C bonds."},
-    {q:"Which molecule has a trigonal pyramidal shape?", opts:["CO₂","BF₃","NH₃","CH₄"], ans:2, exp:"NH₃ has 3 bond pairs and 1 lone pair. The lone pair pushes the bond pairs down giving a trigonal pyramidal shape (107°)."},
-    {q:"For hydrogen bonding to occur, hydrogen must be bonded to...", opts:["Any electronegative atom","F, O, or N only","Carbon","A metal"], ans:1, exp:"Hydrogen bonding requires H bonded to a highly electronegative atom (F, O, or N) and a lone pair on F, O, or N on a neighbouring molecule."},
-    {q:"Which of these has the highest boiling point?", opts:["CH₄","C₄H₁₀","C₈H₁₈","C₂H₆"], ans:2, exp:"Longer chains = greater molar mass = stronger London dispersion forces = higher boiling point. C₈H₁₈ (octane) has the highest boiling point here."},
-    {q:"What is the bond angle in CO₂?", opts:["104.5°","107°","120°","180°"], ans:3, exp:"CO₂ has 2 double bond pairs and no lone pairs → linear shape → 180° bond angle."},
-    {q:"Giant ionic lattices have high melting points because...", opts:["They have strong covalent bonds","Electrostatic attractions between oppositely charged ions act in all directions and are strong","They have delocalised electrons","London forces are very strong in ionic compounds"], ans:1, exp:"In a giant ionic lattice, strong electrostatic attractions act in all directions between many oppositely charged ions — a lot of energy is needed to overcome them."},
-    {q:"Which property is shown by simple molecular substances?", opts:["High melting point","Electrical conductivity when solid","Low melting point","They dissolve in all solvents"], ans:2, exp:"Simple molecular substances have weak intermolecular forces (London, dipole-dipole, or H-bonds). Little energy is needed to overcome these → low melting/boiling points."}
+  q3:[
+    {q:"A force of 60 N moves an object 5 m in the direction of the force. How much work is done?",opts:["12 J","55 J","300 J","600 J"],ans:2,exp:"W = Fs cos θ = 60 × 5 × cos 0° = 60 × 5 × 1 = 300 J."},
+    {q:"What is the kinetic energy of a 3 kg object moving at 4 m s⁻¹?",opts:["6 J","12 J","24 J","48 J"],ans:2,exp:"Eₖ = ½mv² = ½ × 3 × 16 = 24 J."},
+    {q:"A 2 kg ball is raised 3 m. What is the gain in gravitational PE? (g = 9.81 m s⁻²)",opts:["6 J","29.4 J","58.9 J","117.7 J"],ans:2,exp:"Eₚ = mgh = 2 × 9.81 × 3 = 58.86 J ≈ 58.9 J."},
+    {q:"A motor does 5000 J of work in 25 s. What is its power output?",opts:["0.005 W","200 W","5000 W","125 000 W"],ans:1,exp:"P = W/t = 5000/25 = 200 W."},
+    {q:"A machine has an input power of 500 W and useful output power of 350 W. What is its efficiency?",opts:["30%","50%","70%","143%"],ans:2,exp:"Efficiency = useful output / total input × 100 = 350/500 × 100 = 70%."},
+    {q:"A car of mass 1000 kg accelerates from 0 to 20 m s⁻¹. What is the work done on it?",opts:["20 000 J","100 000 J","200 000 J","400 000 J"],ans:2,exp:"By the work–energy theorem: W = ΔEₖ = ½mv² − 0 = ½ × 1000 × 400 = 200 000 J."},
+    {q:"What is the unit of power?",opts:["Joule (J)","Newton (N)","Watt (W)","Pascal (Pa)"],ans:2,exp:"Power is measured in Watts (W), where 1 W = 1 J s⁻¹."},
+    {q:"P = Fv is valid when...",opts:["force and velocity are perpendicular","force and velocity are parallel","the object is accelerating","the object is stationary"],ans:1,exp:"P = Fv applies when force F and velocity v are in the same direction (parallel). If at an angle, P = Fv cos θ."},
+    {q:"An object falls 10 m from rest (no air resistance, g = 9.81 m s⁻²). What is its speed on impact?",opts:["9.81 m s⁻¹","14.0 m s⁻¹","19.6 m s⁻¹","98.1 m s⁻¹"],ans:1,exp:"mgh = ½mv² → v = √(2gh) = √(2 × 9.81 × 10) = √196.2 ≈ 14.0 m s⁻¹."},
+    {q:"Which statement about energy conservation is correct?",opts:["Energy can be created by burning fuel","Total energy in a closed system always increases","Energy cannot be created or destroyed, only transferred","Kinetic energy is always conserved in collisions"],ans:2,exp:"The principle of conservation of energy states energy cannot be created or destroyed — only converted between forms or transferred between objects."}
   ],
-  q4: [
-    {q:"What is the general formula for a non-cyclic alkene with one double bond?", opts:["CₙH₂ₙ₊₂","CₙH₂ₙ","CₙH₂ₙ₋₂","CₙH₂ₙ₊₁"], ans:1, exp:"Alkenes: CₙH₂ₙ (one degree of unsaturation from the C=C double bond)."},
-    {q:"What type of mechanism does the reaction of HBr with ethene follow?", opts:["Free radical substitution","Nucleophilic addition","Electrophilic addition","Electrophilic substitution"], ans:2, exp:"The electron-rich π bond of alkenes attacks the electrophile HBr — this is electrophilic addition."},
-    {q:"Which reagent is used to test for the presence of a C=C double bond?", opts:["Litmus solution","Bromine water","Sodium hydroxide","Silver nitrate"], ans:1, exp:"Bromine water (orange-brown) is decolourised to colourless when shaken with an alkene — the Br₂ adds across the double bond."},
-    {q:"In free radical substitution of methane with Cl₂, what initiates the reaction?", opts:["High pressure","UV light or heat","A catalyst","An acid"], ans:1, exp:"UV light (or high temperature) provides sufficient energy to break the Cl–Cl bond homolytically, generating Cl• radicals that initiate the chain reaction."},
-    {q:"What is the major product when HBr adds to propene (CH₃CH=CH₂)?", opts:["1-bromopropane","2-bromopropane","1,2-dibromopropane","Propanal"], ans:1, exp:"By Markovnikov's rule, H adds to the CH₂ (more H already) and Br to the CH — forming the more stable secondary carbocation intermediate → 2-bromopropane."},
-    {q:"Which type of bond prevents rotation around the C=C double bond?", opts:["σ (sigma) bond","π (pi) bond","Ionic bond","Dative covalent bond"], ans:1, exp:"The π bond is formed by sideways overlap of p-orbitals above and below the C–C axis. Rotation would break this overlap, so rotation is restricted."},
-    {q:"E/Z isomerism in alkenes requires...", opts:["A chiral centre","Two different groups on each carbon of the C=C","An asymmetric molecule only","Three or more carbon atoms"], ans:1, exp:"For E/Z isomerism: each carbon of the C=C must carry two different substituents. If either carbon has two identical groups, E/Z isomerism is not possible."},
-    {q:"What are the products of complete combustion of propane?", opts:["CO + H₂O","C + H₂","CO₂ + H₂O","CO₂ + H₂"], ans:2, exp:"Complete combustion (excess O₂): C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. Carbon dioxide and water are always the products."},
-    {q:"Which of the following is a termination step in free radical substitution?", opts:["Cl₂ → 2Cl•","Cl• + CH₄ → CH₃• + HCl","CH₃• + Cl₂ → CH₃Cl + Cl•","2Cl• → Cl₂"], ans:3, exp:"Termination occurs when two radicals combine to give a stable molecule. 2Cl• → Cl₂ removes two radicals from the chain reaction — ending it."},
-    {q:"What conditions are required for the addition of water (hydration) to an alkene?", opts:["Room temperature, no catalyst","300°C, 60 atm, H₃PO₄ catalyst","150°C, Ni catalyst","UV light"], ans:1, exp:"Industrial hydration of ethene: 300°C, 60 atm, with phosphoric acid (H₃PO₄) as catalyst. These conditions are needed to achieve an acceptable rate and yield."}
+  q4:[
+    {q:"A wire of cross-sectional area 2 × 10⁻⁶ m² is stretched by a force of 100 N. What is the tensile stress?",opts:["2 × 10⁻⁸ Pa","5 × 10⁷ Pa","2 × 10⁻⁴ Pa","100 Pa"],ans:1,exp:"σ = F/A = 100 / (2 × 10⁻⁶) = 5 × 10⁷ Pa."},
+    {q:"A wire of original length 2.0 m extends by 4 mm. What is the tensile strain?",opts:["2 × 10⁻³","8 × 10⁻³","0.5","2.0"],ans:0,exp:"ε = ΔL/L₀ = 0.004/2.0 = 0.002 = 2 × 10⁻³. Note: strain has no units."},
+    {q:"What does the gradient of a stress–strain graph represent (in the linear region)?",opts:["Tensile strain","Spring constant k","Young modulus E","Ultimate tensile stress"],ans:2,exp:"In the linear (Hooke's Law) region, gradient = σ/ε = Young modulus E."},
+    {q:"Which of the following correctly describes a brittle material?",opts:["Large plastic region before fracture","Returns to shape when unloaded","Fractures with little or no plastic deformation","Has the highest Young modulus"],ans:2,exp:"A brittle material (e.g. glass, ceramics) shows little to no plastic deformation — it fractures suddenly after the elastic region."},
+    {q:"A spring has spring constant 200 N m⁻¹. What force is needed to extend it by 0.05 m?",opts:["4000 N","40 N","10 N","0.025 N"],ans:2,exp:"F = kx = 200 × 0.05 = 10 N (Hooke's Law)."},
+    {q:"How much elastic potential energy is stored in a spring (k = 400 N m⁻¹) extended by 0.1 m?",opts:["0.2 J","2 J","20 J","40 J"],ans:1,exp:"Eₑ = ½kx² = ½ × 400 × 0.01 = 2 J."},
+    {q:"A material has Young modulus 2 × 10¹¹ Pa and strain 0.001. What is the stress?",opts:["2 × 10⁸ Pa","2 × 10¹¹ Pa","2 × 10¹⁴ Pa","5 × 10⁻¹⁵ Pa"],ans:0,exp:"σ = Eε = (2 × 10¹¹) × 0.001 = 2 × 10⁸ Pa."},
+    {q:"In the core practical for Young modulus, why is a long thin wire used?",opts:["To reduce the cross-sectional area calculation","To produce a larger, more measurable extension","To reduce the applied weight","To increase the spring constant"],ans:1,exp:"A long wire produces a larger absolute extension for the same strain — easier to measure accurately and reduces percentage uncertainty."},
+    {q:"Beyond the elastic limit, which statement is true?",opts:["The material obeys Hooke's Law","The material returns to its original shape on unloading","The material undergoes permanent plastic deformation","Stress is proportional to strain"],ans:2,exp:"Beyond the elastic limit, the material deforms plastically — atoms slip past each other permanently and it will not return to its original dimensions."},
+    {q:"Which property describes a material that can be drawn into wires without breaking?",opts:["Brittle","Stiff","Ductile","Hard"],ans:2,exp:"Ductile materials (e.g. copper) have a large plastic region — they can be stretched into wires without fracturing."}
   ]
 };
 
 const STATE = {};
 
-function initQuiz(id) {
-  STATE[id] = { cur: 0, score: 0, results: [] };
-  document.getElementById(id+'-score').style.display = 'none';
+function initQuiz(id){
+  STATE[id]={cur:0,score:0,results:[]};
+  document.getElementById(id+'-score').style.display='none';
   renderQ(id);
 }
 
-function renderQ(id) {
-  const s = STATE[id];
-  const qs = QUIZZES[id];
-  const total = qs.length;
-  document.getElementById(id+'-prog').style.width = ((s.cur/total)*100)+'%';
-  document.getElementById(id+'-meta').textContent = (s.cur+1)+' / '+total;
-  const q = qs[s.cur];
-  const L = ['A','B','C','D'];
-  document.getElementById(id+'-content').innerHTML = `
+function renderQ(id){
+  const s=STATE[id], qs=QUIZZES[id], total=qs.length;
+  document.getElementById(id+'-prog').style.width=((s.cur/total)*100)+'%';
+  document.getElementById(id+'-meta').textContent=(s.cur+1)+' / '+total;
+  const q=qs[s.cur];
+  const L=['A','B','C','D'];
+  document.getElementById(id+'-content').innerHTML=`
     <div class="q-num">Q${s.cur+1} of ${total}</div>
     <div class="q-text">${q.q}</div>
     <div class="q-opts" id="${id}-opts">
@@ -875,19 +883,18 @@ function renderQ(id) {
   `;
 }
 
-function pickQ(id, i) {
-  const s = STATE[id];
-  const q = QUIZZES[id][s.cur];
-  const btns = document.querySelectorAll('#'+id+'-opts .q-opt');
+function pickQ(id,i){
+  const s=STATE[id], q=QUIZZES[id][s.cur];
+  const btns=document.querySelectorAll('#'+id+'-opts .q-opt');
   btns.forEach(b=>b.disabled=true);
-  const fb = document.getElementById(id+'-fb');
-  const nxt = document.getElementById(id+'-nxt');
+  const fb=document.getElementById(id+'-fb');
+  const nxt=document.getElementById(id+'-nxt');
   if(i===q.ans){
     btns[i].classList.add('correct');
     fb.className='q-fb c';
     fb.innerHTML='<strong>Correct.</strong> '+q.exp;
-    s.score++; s.results.push(true);
-  } else {
+    s.score++;s.results.push(true);
+  }else{
     btns[i].classList.add('wrong');
     btns[q.ans].classList.add('reveal');
     fb.className='q-fb w';
@@ -897,48 +904,46 @@ function pickQ(id, i) {
   nxt.style.display='inline-block';
 }
 
-function nextQ(id) {
-  const s = STATE[id];
+function nextQ(id){
+  const s=STATE[id];
   s.cur++;
-  if(s.cur >= QUIZZES[id].length){ showScore(id); return; }
+  if(s.cur>=QUIZZES[id].length){showScore(id);return;}
   renderQ(id);
 }
 
-function showScore(id) {
-  const s = STATE[id];
-  const total = QUIZZES[id].length;
+function showScore(id){
+  const s=STATE[id], total=QUIZZES[id].length;
   document.getElementById(id+'-prog').style.width='100%';
   document.getElementById(id+'-content').innerHTML='';
-  document.getElementById(id+'-meta').textContent = total+' / '+total;
-  const sc = document.getElementById(id+'-score');
+  document.getElementById(id+'-meta').textContent=total+' / '+total;
+  const sc=document.getElementById(id+'-score');
   sc.style.display='block';
   document.getElementById(id+'-sn').textContent=s.score;
   document.getElementById(id+'-sd').textContent='out of '+total;
-  const pct = Math.round((s.score/total)*100);
+  const pct=Math.round((s.score/total)*100);
   let msg;
-  if(pct>=90) msg='Excellent — exam ready!';
-  else if(pct>=70) msg='Good work — review the ones you missed.';
-  else if(pct>=50) msg='Keep practising — re-read the notes above.';
+  if(pct>=90)msg='Excellent — exam ready!';
+  else if(pct>=70)msg='Good work — review the ones you missed.';
+  else if(pct>=50)msg='Keep practising — re-read the notes above.';
   else msg='Study this section again, then retry.';
   document.getElementById(id+'-sm').textContent=msg;
-  document.getElementById(id+'-dots').innerHTML=s.results.map(r=>`<div class="q-dot" style="background:${r?'#22c55e':'#ef4444'}"></div>`).join('');
+  document.getElementById(id+'-dots').innerHTML=s.results.map(r=>`<div class="q-dot" style="background:${r?'#34d399':'#f87171'}"></div>`).join('');
 }
 
-['q1','q2','q3','q4'].forEach(id => initQuiz(id));
+['q1','q2','q3','q4'].forEach(id=>initQuiz(id));
 
-// Sidebar active link on scroll
-const sections = document.querySelectorAll('.topic-section, .quiz-section');
-const navLinks = document.querySelectorAll('.nav-link');
-const observer = new IntersectionObserver((entries)=>{
+const sections=document.querySelectorAll('.topic-section,.quiz-section');
+const navLinks=document.querySelectorAll('.nav-link');
+const obs=new IntersectionObserver(entries=>{
   entries.forEach(e=>{
     if(e.isIntersecting){
       navLinks.forEach(l=>l.classList.remove('active'));
-      const match = document.querySelector('.nav-link[href="#'+e.target.id+'"]');
-      if(match) match.classList.add('active');
+      const m=document.querySelector('.nav-link[href="#'+e.target.id+'"]');
+      if(m)m.classList.add('active');
     }
   });
 },{threshold:0.3});
-sections.forEach(s=>observer.observe(s));
+sections.forEach(s=>obs.observe(s));
 </script>
 </body>
 </html>
