@@ -1,2 +1,2 @@
-# Chemistry-UNIT-1
-Chemistry UNIT 1 notes and quiz
+# Physics-UNIT-1
+Physics UNIT 1 notes and quiz
