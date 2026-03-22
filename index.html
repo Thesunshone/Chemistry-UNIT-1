@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edexcel IAL Chemistry — Unit 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0f1117;
+  --surface: #171b26;
+  --surface2: #1e2433;
+  --border: #2a3045;
+  --border2: #3a4560;
+  --text: #e8eaf0;
+  --muted: #7a84a0;
+  --faint: #3a4255;
+  --accent: #4f9cf9;
+  --accent2: #7c3aed;
+  --green: #22c55e;
+  --green-bg: rgba(34,197,94,0.08);
+  --red: #ef4444;
+  --red-bg: rgba(239,68,68,0.08);
+  --amber: #f59e0b;
+  --amber-bg: rgba(245,158,11,0.08);
+  --teal: #14b8a6;
+  --teal-bg: rgba(20,184,166,0.08);
+  --purple: #a78bfa;
+  --purple-bg: rgba(167,139,250,0.08);
+  --coral: #fb923c;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px}
+
+/* ─── Layout ─── */
+.shell{display:flex;min-height:100vh}
+.sidebar{width:260px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);position:sticky;top:0;height:100vh;overflow-y:auto;padding:1.5rem 0}
+.main{flex:1;max-width:900px;padding:3rem 2.5rem 6rem;overflow-x:hidden}
+
+/* ─── Sidebar ─── */
+.sidebar-logo{padding:0 1.5rem 1.5rem;border-bottom:1px solid var(--border);margin-bottom:1rem}
+.sidebar-logo .unit{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+.sidebar-logo .title{font-size:13px;font-weight:600;color:var(--text);line-height:1.3}
+.nav-section{padding:0.25rem 0}
+.nav-heading{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0.6rem 1.5rem 0.3rem;margin-top:0.5rem}
+.nav-link{display:flex;align-items:center;gap:8px;padding:0.45rem 1.5rem;font-size:12.5px;color:var(--muted);text-decoration:none;transition:color .15s,background .15s;border-left:2px solid transparent}
+.nav-link:hover{color:var(--text);background:var(--surface2)}
+.nav-link.active{color:var(--accent);border-left-color:var(--accent);background:rgba(79,156,249,.06)}
+.nav-link .dot{width:6px;height:6px;border-radius:50%;background:var(--faint);flex-shrink:0;transition:background .15s}
+.nav-link.active .dot,.nav-link:hover .dot{background:var(--accent)}
+
+/* ─── Headers ─── */
+.page-header{margin-bottom:3rem;padding-bottom:2rem;border-bottom:1px solid var(--border)}
+.page-eyebrow{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem}
+.page-title{font-family:'Lora',serif;font-size:2.4rem;font-weight:600;line-height:1.2;color:var(--text);margin-bottom:0.75rem}
+.page-desc{font-size:14px;color:var(--muted);max-width:540px;line-height:1.7}
+.exam-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:1.25rem}
+.pill{font-family:'JetBrains Mono',monospace;font-size:10px;padding:4px 10px;border-radius:100px;border:1px solid var(--border);color:var(--muted)}
+.pill.highlight{border-color:var(--accent);color:var(--accent)}
+
+/* ─── Sections ─── */
+.topic-section{margin-bottom:4rem;scroll-margin-top:2rem}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem}
+.section-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent);background:rgba(79,156,249,.1);padding:3px 8px;border-radius:4px;flex-shrink:0}
+.section-title{font-family:'Lora',serif;font-size:1.5rem;font-weight:600;color:var(--text)}
+.section-divider{flex:1;height:1px;background:var(--border)}
+
+/* ─── Content blocks ─── */
+.prose p{color:#c8ccd8;margin-bottom:1rem;font-size:14.5px;line-height:1.75}
+.prose p:last-child{margin-bottom:0}
+.prose strong{color:var(--text);font-weight:600}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.5rem;margin-bottom:1.25rem}
+.card-title{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
+.card-title::before{content:'';width:3px;height:14px;border-radius:2px;flex-shrink:0}
+.card.blue .card-title{color:var(--accent)}
+.card.blue .card-title::before{background:var(--accent)}
+.card.green .card-title{color:var(--green)}
+.card.green .card-title::before{background:var(--green)}
+.card.amber .card-title{color:var(--amber)}
+.card.amber .card-title::before{background:var(--amber)}
+.card.purple .card-title{color:var(--purple)}
+.card.purple .card-title::before{background:var(--purple)}
+.card.teal .card-title{color:var(--teal)}
+.card.teal .card-title::before{background:var(--teal)}
+.card.coral .card-title{color:var(--coral)}
+.card.coral .card-title::before{background:var(--coral)}
+
+/* ─── Definition boxes ─── */
+.def{background:var(--surface2);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:1rem 1.25rem;margin-bottom:1rem}
+.def .def-term{font-size:12px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.def .def-text{font-size:14px;color:#c8ccd8;line-height:1.65}
+
+/* ─── Key equation boxes ─── */
+.equation-box{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:1rem 1.25rem;margin-bottom:1rem;display:flex;align-items:center;gap:1rem}
+.eq-label{font-size:11px;color:var(--muted);min-width:110px;font-style:italic}
+.eq-formula{font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--amber);font-weight:500;flex:1}
+
+/* ─── Tables ─── */
+.data-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-bottom:1rem}
+.data-table th{background:var(--surface2);color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em;padding:9px 14px;border-bottom:1px solid var(--border);text-align:left}
+.data-table td{padding:9px 14px;border-bottom:1px solid var(--border);color:#c8ccd8;vertical-align:top}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:var(--surface2)}
+
+/* ─── Lists ─── */
+.check-list{list-style:none;margin-bottom:1rem}
+.check-list li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:#c8ccd8;padding:4px 0;line-height:1.6}
+.check-list li::before{content:'→';color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:12px;flex-shrink:0;margin-top:2px}
+.check-list.green li::before{color:var(--green);content:'✓'}
+.check-list.amber li::before{color:var(--amber);content:'!'}
+
+/* ─── Grid layouts ─── */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;margin-bottom:1rem}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1rem}
+
+/* ─── Atom diagram ─── */
+.atom-vis{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:1.5rem;text-align:center}
+.shell-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:1rem}
+.shell-table th,.shell-table td{padding:7px 12px;border:1px solid var(--border);text-align:center}
+.shell-table th{background:var(--surface);color:var(--muted);font-size:11px;text-transform:uppercase}
+
+/* ─── Callout boxes ─── */
+.callout{border-radius:8px;padding:1rem 1.25rem;margin-bottom:1rem;display:flex;gap:12px;align-items:flex-start}
+.callout-icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.callout-text{font-size:13.5px;line-height:1.65}
+.callout.tip{background:var(--teal-bg);border:1px solid rgba(20,184,166,.25)}
+.callout.tip .callout-text{color:#99f6e4}
+.callout.warn{background:var(--amber-bg);border:1px solid rgba(245,158,11,.25)}
+.callout.warn .callout-text{color:#fde68a}
+.callout.exam{background:var(--purple-bg);border:1px solid rgba(167,139,250,.25)}
+.callout.exam .callout-text{color:#ddd6fe}
+
+/* ─── Bonding visual cards ─── */
+.bond-card{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:1.25rem;text-align:center}
+.bond-card .bond-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
+.bond-card .bond-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.bond-svg{margin:0.75rem auto}
+
+/* ─── Organic chemistry ─── */
+.organic-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:1rem}
+.organic-header{padding:0.75rem 1.25rem;background:var(--surface2);display:flex;align-items:center;justify-content:space-between}
+.organic-name{font-weight:600;font-size:14px;color:var(--text)}
+.organic-formula{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--amber)}
+.organic-body{padding:1.25rem}
+.organic-body p{font-size:13.5px;color:#c8ccd8;margin-bottom:0.5rem}
+
+/* ─── Quiz ─── */
+.quiz-section{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-top:2rem}
+.quiz-header{padding:1.25rem 1.5rem;background:var(--surface2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.quiz-title{font-size:14px;font-weight:600;color:var(--text)}
+.quiz-meta{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted)}
+.quiz-body{padding:1.5rem}
+.quiz-prog-bg{height:2px;background:var(--border);margin-bottom:1.5rem}
+.quiz-prog-fill{height:2px;background:var(--accent);transition:width .4s;width:0%}
+.q-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:6px}
+.q-text{font-size:15px;font-weight:500;color:var(--text);margin-bottom:1.25rem;line-height:1.55}
+.q-opts{display:flex;flex-direction:column;gap:7px}
+.q-opt{background:transparent;border:1px solid var(--border2);border-radius:7px;padding:10px 14px;font-size:13.5px;color:#c8ccd8;text-align:left;cursor:pointer;display:flex;align-items:flex-start;gap:10px;transition:background .12s,border-color .12s;font-family:'Inter',sans-serif;line-height:1.45}
+.q-opt:hover:not(:disabled){background:rgba(79,156,249,.06);border-color:var(--accent)}
+.q-opt:disabled{cursor:default}
+.q-ltr{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);min-width:16px;flex-shrink:0;padding-top:2px}
+.q-opt.correct{background:var(--green-bg);border-color:var(--green)}
+.q-opt.correct .q-ltr,.q-opt.correct .q-txt{color:var(--green)}
+.q-opt.wrong{background:var(--red-bg);border-color:var(--red)}
+.q-opt.wrong .q-ltr,.q-opt.wrong .q-txt{color:var(--red)}
+.q-opt.reveal{background:var(--green-bg);border-color:var(--green)}
+.q-opt.reveal .q-ltr,.q-opt.reveal .q-txt{color:var(--green)}
+.q-fb{margin-top:1rem;padding:10px 14px;border-radius:7px;font-size:13px;line-height:1.6;display:none}
+.q-fb.c{background:var(--green-bg);color:#86efac;border:1px solid rgba(34,197,94,.2);display:block}
+.q-fb.w{background:var(--red-bg);color:#fca5a5;border:1px solid rgba(239,68,68,.2);display:block}
+.q-nxt{margin-top:1.25rem;background:var(--accent);border:none;border-radius:7px;padding:9px 20px;font-size:13px;font-weight:500;color:#fff;cursor:pointer;display:none;font-family:'Inter',sans-serif;transition:opacity .15s}
+.q-nxt:hover{opacity:.85}
+.q-score{text-align:center;padding:1.5rem;display:none}
+.q-score-n{font-size:2.5rem;font-weight:300;color:var(--text);line-height:1}
+.q-score-d{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:.75rem}
+.q-score-msg{font-size:14px;color:var(--muted);margin-bottom:1.25rem}
+.q-dots{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin-bottom:1.25rem}
+.q-dot{width:9px;height:9px;border-radius:50%}
+.q-retry{background:transparent;border:1px solid var(--border2);border-radius:7px;padding:8px 20px;font-size:12px;color:var(--muted);cursor:pointer;font-family:'Inter',sans-serif;transition:border-color .15s,color .15s}
+.q-retry:hover{border-color:var(--accent);color:var(--accent)}
+
+/* ─── Progress tracker ─── */
+.topic-progress{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem}
+.tp-item{font-size:11px;padding:5px 12px;border-radius:100px;border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .15s;text-decoration:none}
+.tp-item:hover{border-color:var(--accent);color:var(--accent)}
+.tp-item.done{border-color:var(--green);color:var(--green);background:var(--green-bg)}
+
+/* ─── Mobile ─── */
+.hamburger{display:none;position:fixed;top:1rem;left:1rem;z-index:100;background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:8px 10px;cursor:pointer;color:var(--text);font-size:16px}
+@media(max-width:768px){
+  .shell{flex-direction:column}
+  .sidebar{width:100%;height:auto;position:relative;display:none}
+  .sidebar.open{display:block}
+  .main{padding:2rem 1.25rem 4rem}
+  .hamburger{display:block}
+  .main{padding-top:4rem}
+  .page-title{font-size:1.8rem}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<button class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+
+<div class="shell">
+<!-- ─── SIDEBAR ─── -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="unit">WCH11 · IAL</div>
+    <div class="title">Chemistry<br>Unit 1 Notes</div>
+  </div>
+  <div class="nav-section">
+    <div class="nav-heading">Topics</div>
+    <a class="nav-link active" href="#s1"><span class="dot"></span>1. Formulae &amp; Moles</a>
+    <a class="nav-link" href="#s2"><span class="dot"></span>2. Atomic Structure</a>
+    <a class="nav-link" href="#s3"><span class="dot"></span>3. Bonding &amp; Structure</a>
+    <a class="nav-link" href="#s4"><span class="dot"></span>4. Organic &amp; Alkanes</a>
+    <a class="nav-link" href="#s5"><span class="dot"></span>5. Alkenes</a>
+  </div>
+  <div class="nav-section">
+    <div class="nav-heading">Quizzes</div>
+    <a class="nav-link" href="#q1"><span class="dot"></span>Quiz 1 · Moles</a>
+    <a class="nav-link" href="#q2"><span class="dot"></span>Quiz 2 · Atomic Structure</a>
+    <a class="nav-link" href="#q3"><span class="dot"></span>Quiz 3 · Bonding</a>
+    <a class="nav-link" href="#q4"><span class="dot"></span>Quiz 4 · Organic</a>
+  </div>
+</nav>
+
+<!-- ─── MAIN ─── -->
+<main class="main">
+
+  <!-- Page header -->
+  <div class="page-header">
+    <div class="page-eyebrow">Pearson Edexcel International Advanced Level</div>
+    <h1 class="page-title">Unit 1: Structure, Bonding &amp;<br>Introduction to Organic Chemistry</h1>
+    <p class="page-desc">Complete revision notes covering all five topic areas from the WCH11 specification. Each section includes key definitions, equations, worked examples, and a quiz.</p>
+    <div class="exam-pills">
+      <span class="pill highlight">WCH11/01</span>
+      <span class="pill">1h 30 min</span>
+      <span class="pill">80 marks</span>
+      <span class="pill">40% of IAS</span>
+      <span class="pill">Jan · Jun · Oct</span>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════ -->
+  <!-- SECTION 1: FORMULAE, EQUATIONS & MOLES -->
+  <!-- ════════════════════════════════════ -->
+  <section class="topic-section" id="s1">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Formulae, Equations &amp; Amount of Substance</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="prose">
+      <p>The mole is the central concept linking the microscopic world of atoms to measurable macroscopic quantities. One mole of any substance contains <strong>6.022 × 10²³ particles</strong> (Avogadro's constant, Nₐ).</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="def">
+        <div class="def-term">Relative Atomic Mass (Aᵣ)</div>
+        <div class="def-text">The weighted mean mass of an atom of an element relative to 1/12 the mass of a carbon-12 atom.</div>
+      </div>
+      <div class="def">
+        <div class="def-term">Relative Molecular Mass (Mᵣ)</div>
+        <div class="def-text">The sum of the relative atomic masses of all atoms in a molecule.</div>
+      </div>
+      <div class="def">
+        <div class="def-term">Molar Mass (M)</div>
+        <div class="def-text">The mass of one mole of a substance, in g mol⁻¹. Numerically equal to Mᵣ.</div>
+      </div>
+      <div class="def">
+        <div class="def-term">Amount of Substance (n)</div>
+        <div class="def-text">A measure of the number of particles in a sample, measured in moles (mol).</div>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title">Key Equations</div>
+      <div class="equation-box">
+        <span class="eq-label">Amount of substance</span>
+        <span class="eq-formula">n = m / M</span>
+      </div>
+      <div class="equation-box">
+        <span class="eq-label">Concentration</span>
+        <span class="eq-formula">c = n / V &nbsp;(V in dm³)</span>
+      </div>
+      <div class="equation-box">
+        <span class="eq-label">Ideal gas (moles)</span>
+        <span class="eq-formula">pV = nRT &nbsp;(p in Pa, V in m³, T in K)</span>
+      </div>
+      <div class="equation-box">
+        <span class="eq-label">Molar gas volume</span>
+        <span class="eq-formula">V = 24.0 dm³ mol⁻¹ &nbsp;at RTP</span>
+      </div>
+      <div class="equation-box">
+        <span class="eq-label">% yield</span>
+        <span class="eq-formula">% yield = (actual / theoretical) × 100</span>
+      </div>
+      <div class="equation-box">
+        <span class="eq-label">Atom economy</span>
+        <span class="eq-formula">AE = (Mᵣ of desired / ΣMᵣ of all products) × 100</span>
+      </div>
+    </div>
+
+    <div class="card amber">
+      <div class="card-title">Empirical &amp; Molecular Formulae</div>
+      <ul class="check-list">
+        <li><strong>Empirical formula</strong> — simplest whole-number ratio of atoms in a compound.</li>
+        <li><strong>Molecular formula</strong> — actual number of each type of atom in a molecule. May be a multiple of empirical formula.</li>
+        <li>To find empirical formula: convert % by mass → moles → divide by smallest → round to whole numbers.</li>
+        <li>n (multiplier) = Mᵣ ÷ empirical formula mass</li>
+      </ul>
+    </div>
+
+    <div class="card green">
+      <div class="card-title">Balancing Equations &amp; Ionic Equations</div>
+      <ul class="check-list">
+        <li>Atoms and charge must balance on both sides.</li>
+        <li>State symbols: (s) solid · (l) liquid · (g) gas · (aq) aqueous</li>
+        <li>Ionic equations show only the species that change — spectator ions are omitted.</li>
+        <li>Oxidation states must balance in redox equations.</li>
+      </ul>
+    </div>
+
+    <div class="callout tip">
+      <span class="callout-icon">💡</span>
+      <span class="callout-text"><strong>Exam tip:</strong> At RTP (20°C, 1 atm), use 24.0 dm³ mol⁻¹ as the molar volume. At STP (0°C, 1 atm) use 22.4 dm³ mol⁻¹. Always check which conditions the question specifies.</span>
+    </div>
+
+    <div class="callout exam">
+      <span class="callout-icon">⭐</span>
+      <span class="callout-text"><strong>Common exam question:</strong> Calculate the percentage yield when 5.0 g of CaCO₃ is heated and 2.4 g of CaO is collected. [CaCO₃ → CaO + CO₂ ; theoretical yield = 5.0/100 × 56 = 2.8 g ; % yield = 2.4/2.8 × 100 = 85.7%]</span>
+    </div>
+
+    <!-- QUIZ 1 -->
+    <div class="quiz-section" id="q1">
+      <div class="quiz-header">
+        <span class="quiz-title">Quiz 1 — Formulae &amp; Amount of Substance</span>
+        <span class="quiz-meta" id="q1-meta">10 questions</span>
+      </div>
+      <div class="quiz-body" id="q1-body">
+        <div class="quiz-prog-bg"><div class="quiz-prog-fill" id="q1-prog"></div></div>
+        <div id="q1-content"></div>
+        <div class="q-score" id="q1-score">
+          <div class="q-score-n" id="q1-sn"></div>
+          <div class="q-score-d" id="q1-sd"></div>
+          <div class="q-score-msg" id="q1-sm"></div>
+          <div class="q-dots" id="q1-dots"></div>
+          <button class="q-retry" onclick="initQuiz('q1')">Try again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ -->
+  <!-- SECTION 2: ATOMIC STRUCTURE -->
+  <!-- ════════════════════════════════════ -->
+  <section class="topic-section" id="s2">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Atomic Structure &amp; the Periodic Table</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="prose">
+      <p>All atoms consist of a tiny, dense <strong>nucleus</strong> containing protons and neutrons, surrounded by electrons arranged in shells and sub-shells.</p>
+    </div>
+
+    <table class="data-table">
+      <thead><tr><th>Particle</th><th>Relative Mass</th><th>Relative Charge</th><th>Location</th></tr></thead>
+      <tbody>
+        <tr><td>Proton</td><td>1</td><td>+1</td><td>Nucleus</td></tr>
+        <tr><td>Neutron</td><td>1</td><td>0</td><td>Nucleus</td></tr>
+        <tr><td>Electron</td><td>1/1836 (≈0)</td><td>−1</td><td>Shells around nucleus</td></tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2">
+      <div class="def">
+        <div class="def-term">Atomic Number (Z)</div>
+        <div class="def-text">The number of protons in the nucleus of an atom. Defines the element.</div>
+      </div>
+      <div class="def">
+        <div class="def-term">Mass Number (A)</div>
+        <div class="def-text">Total number of protons + neutrons in the nucleus.</div>
+      </div>
+      <div class="def">
+        <div class="def-term">Isotopes</div>
+        <div class="def-text">Atoms of the same element with the same number of protons but different numbers of neutrons (different mass numbers).</div>
+      </div>
+      <div class="def">
+        <div class="def-term">Ion</div>
+        <div class="def-text">An atom or group of atoms that has gained or lost electrons to acquire a net electric charge.</div>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title">Electron Configuration</div>
+      <div class="prose">
+        <p>Electrons occupy sub-shells in order of increasing energy: <strong>1s → 2s → 2p → 3s → 3p → 4s → 3d</strong></p>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Sub-shell</th><th>Max electrons</th><th>Shape</th></tr></thead>
+        <tbody>
+          <tr><td>s</td><td>2</td><td>Spherical</td></tr>
+          <tr><td>p</td><td>6 (3 orbitals × 2)</td><td>Dumbbell (3 orientations)</td></tr>
+          <tr><td>d</td><td>10 (5 orbitals × 2)</td><td>Complex shapes</td></tr>
+        </tbody>
+      </table>
+      <div class="callout tip" style="margin-top:1rem;margin-bottom:0">
+        <span class="callout-icon">💡</span>
+        <span class="callout-text">Na (Z=11): 1s² 2s² 2p⁶ 3s¹ &nbsp;|&nbsp; Fe (Z=26): 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ 4s² &nbsp;|&nbsp; Fe²⁺: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ (4s electrons lost first)</span>
+      </div>
+    </div>
+
+    <div class="card purple">
+      <div class="card-title">Mass Spectrometry</div>
+      <ul class="check-list">
+        <li>Sample is vaporised → ionised (electron bombardment) → accelerated → deflected by magnetic field → detected.</li>
+        <li>Ions are separated by their <strong>mass-to-charge ratio (m/z)</strong>.</li>
+        <li>The <strong>molecular ion peak (M⁺)</strong> gives the molecular mass of the compound.</li>
+        <li>Aᵣ from mass spectrum: Σ (% abundance × mass number) ÷ 100</li>
+        <li>Isotope peaks: e.g. Cl has ³⁵Cl (75%) and ³⁷Cl (25%) → M⁺ and M+2 peaks in 3:1 ratio.</li>
+      </ul>
+    </div>
+
+    <div class="card teal">
+      <div class="card-title">Periodic Table Trends</div>
+      <table class="data-table">
+        <thead><tr><th>Property</th><th>Across a Period (→)</th><th>Down a Group (↓)</th></tr></thead>
+        <tbody>
+          <tr><td>Atomic radius</td><td>Decreases (more protons, same shielding)</td><td>Increases (more shells)</td></tr>
+          <tr><td>Ionisation energy (1st)</td><td>Generally increases</td><td>Decreases</td></tr>
+          <tr><td>Electronegativity</td><td>Increases</td><td>Decreases</td></tr>
+          <tr><td>Metallic character</td><td>Decreases</td><td>Increases</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <span class="callout-icon">⚠️</span>
+      <span class="callout-text"><strong>Watch out:</strong> There are dips in 1st ionisation energy trend — Be→B (2s→2p sub-shell drop) and N→O (paired electrons in 2p repel). You must be able to explain both anomalies.</span>
+    </div>
+
+    <div class="callout exam">
+      <span class="callout-icon">⭐</span>
+      <span class="callout-text"><strong>Common exam question:</strong> Explain why the first ionisation energy of oxygen is lower than that of nitrogen. Nitrogen has a half-filled 2p sub-shell (3 unpaired electrons) which is extra stable. Oxygen has a paired electron in one 2p orbital — the electron-electron repulsion makes it easier to remove.</span>
+    </div>
+
+    <!-- QUIZ 2 -->
+    <div class="quiz-section" id="q2">
+      <div class="quiz-header">
+        <span class="quiz-title">Quiz 2 — Atomic Structure &amp; the Periodic Table</span>
+        <span class="quiz-meta" id="q2-meta">10 questions</span>
+      </div>
+      <div class="quiz-body" id="q2-body">
+        <div class="quiz-prog-bg"><div class="quiz-prog-fill" id="q2-prog"></div></div>
+        <div id="q2-content"></div>
+        <div class="q-score" id="q2-score">
+          <div class="q-score-n" id="q2-sn"></div>
+          <div class="q-score-d" id="q2-sd"></div>
+          <div class="q-score-msg" id="q2-sm"></div>
+          <div class="q-dots" id="q2-dots"></div>
+          <button class="q-retry" onclick="initQuiz('q2')">Try again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ -->
+  <!-- SECTION 3: BONDING & STRUCTURE -->
+  <!-- ════════════════════════════════════ -->
+  <section class="topic-section" id="s3">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Bonding &amp; Structure</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="prose">
+      <p>The properties of a substance are largely determined by its type of bonding and the structure that results. There are three main types of chemical bond: ionic, covalent, and metallic.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="bond-card">
+        <div class="bond-name" style="color:var(--amber)">Ionic</div>
+        <svg class="bond-svg" width="80" height="60" viewBox="0 0 80 60">
+          <circle cx="25" cy="30" r="18" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+          <text x="25" y="34" text-anchor="middle" font-size="11" fill="#f59e0b">Na⁺</text>
+          <circle cx="58" cy="30" r="20" fill="none" stroke="#60a5fa" stroke-width="1.5"/>
+          <text x="58" y="34" text-anchor="middle" font-size="11" fill="#60a5fa">Cl⁻</text>
+        </svg>
+        <div class="bond-desc">Transfer of electrons from metal to non-metal. Forms a lattice of oppositely charged ions.</div>
+      </div>
+      <div class="bond-card">
+        <div class="bond-name" style="color:var(--accent)">Covalent</div>
+        <svg class="bond-svg" width="80" height="60" viewBox="0 0 80 60">
+          <circle cx="28" cy="30" r="16" fill="none" stroke="#4f9cf9" stroke-width="1.5"/>
+          <circle cx="52" cy="30" r="16" fill="none" stroke="#4f9cf9" stroke-width="1.5"/>
+          <circle cx="34" cy="26" r="3" fill="#4f9cf9"/>
+          <circle cx="46" cy="26" r="3" fill="#4f9cf9"/>
+          <text x="40" y="50" text-anchor="middle" font-size="9" fill="#7a84a0">shared pair</text>
+        </svg>
+        <div class="bond-desc">Sharing of electron pair(s) between non-metals. Can be single, double, or triple bonds.</div>
+      </div>
+      <div class="bond-card">
+        <div class="bond-name" style="color:var(--green)">Metallic</div>
+        <svg class="bond-svg" width="80" height="60" viewBox="0 0 80 60">
+          <circle cx="20" cy="20" r="8" fill="none" stroke="#22c55e" stroke-width="1.2"/>
+          <circle cx="40" cy="20" r="8" fill="none" stroke="#22c55e" stroke-width="1.2"/>
+          <circle cx="60" cy="20" r="8" fill="none" stroke="#22c55e" stroke-width="1.2"/>
+          <circle cx="30" cy="38" r="8" fill="none" stroke="#22c55e" stroke-width="1.2"/>
+          <circle cx="50" cy="38" r="8" fill="none" stroke="#22c55e" stroke-width="1.2"/>
+          <circle cx="18" cy="27" r="2.5" fill="#22c55e" opacity=".6"/>
+          <circle cx="40" cy="30" r="2.5" fill="#22c55e" opacity=".6"/>
+          <circle cx="62" cy="27" r="2.5" fill="#22c55e" opacity=".6"/>
+        </svg>
+        <div class="bond-desc">Delocalised electrons move freely through a lattice of positive metal ions.</div>
+      </div>
+    </div>
+
+    <div class="card amber">
+      <div class="card-title">Ionic Bonding</div>
+      <ul class="check-list">
+        <li>Forms between metals and non-metals with large electronegativity difference.</li>
+        <li>Ions arrange in a <strong>giant ionic lattice</strong> held by strong electrostatic attractions in all directions.</li>
+        <li>High melting/boiling points; conduct electricity when molten or dissolved (ions free to move).</li>
+        <li>Generally soluble in polar solvents (water); insoluble in non-polar solvents.</li>
+      </ul>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title">Covalent Bonding &amp; VSEPR</div>
+      <ul class="check-list">
+        <li>Bond length decreases and bond strength increases: single → double → triple.</li>
+        <li><strong>VSEPR theory:</strong> electron pairs repel and adopt positions that minimise repulsion.</li>
+        <li>Lone pair–lone pair repulsion > lone pair–bond pair > bond pair–bond pair.</li>
+      </ul>
+      <table class="data-table" style="margin-top:1rem">
+        <thead><tr><th>Bond pairs</th><th>Lone pairs</th><th>Shape</th><th>Bond angle</th><th>Example</th></tr></thead>
+        <tbody>
+          <tr><td>4</td><td>0</td><td>Tetrahedral</td><td>109.5°</td><td>CH₄</td></tr>
+          <tr><td>3</td><td>1</td><td>Trigonal pyramidal</td><td>107°</td><td>NH₃</td></tr>
+          <tr><td>2</td><td>2</td><td>Bent / V-shaped</td><td>104.5°</td><td>H₂O</td></tr>
+          <tr><td>3</td><td>0</td><td>Trigonal planar</td><td>120°</td><td>BF₃</td></tr>
+          <tr><td>2</td><td>0</td><td>Linear</td><td>180°</td><td>CO₂</td></tr>
+          <tr><td>5</td><td>0</td><td>Trigonal bipyramidal</td><td>90°/120°</td><td>PCl₅</td></tr>
+          <tr><td>6</td><td>0</td><td>Octahedral</td><td>90°</td><td>SF₆</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card purple">
+      <div class="card-title">Intermolecular Forces</div>
+      <table class="data-table">
+        <thead><tr><th>Force</th><th>Description</th><th>Relative strength</th></tr></thead>
+        <tbody>
+          <tr><td><strong>London dispersion</strong></td><td>Temporary dipoles due to uneven electron distribution. Present in ALL molecules. Increases with Mᵣ and surface area.</td><td>Weakest</td></tr>
+          <tr><td><strong>Permanent dipole–dipole</strong></td><td>Between polar molecules (with permanent dipoles due to electronegativity difference and asymmetric shape).</td><td>Moderate</td></tr>
+          <tr><td><strong>Hydrogen bonding</strong></td><td>Between H bonded to F, O, or N and a lone pair on F, O, or N of a neighbouring molecule. Requires δ+ H····:X.</td><td>Strongest IMF</td></tr>
+        </tbody>
+      </table>
+      <div class="callout tip" style="margin-top:1rem;margin-bottom:0">
+        <span class="callout-icon">💡</span>
+        <span class="callout-text">Water's unusually high boiling point (100°C vs H₂S at −60°C) is explained by its extensive hydrogen bonding network — each water molecule can form up to 4 H-bonds.</span>
+      </div>
+    </div>
+
+    <div class="card teal">
+      <div class="card-title">Structures &amp; Physical Properties</div>
+      <table class="data-table">
+        <thead><tr><th>Structure</th><th>Bonding</th><th>m.p./b.p.</th><th>Conductivity</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td>Giant ionic</td><td>Ionic</td><td>High</td><td>Only when molten/dissolved</td><td>NaCl, MgO</td></tr>
+          <tr><td>Giant covalent</td><td>Covalent</td><td>Very high</td><td>Usually none (except graphite)</td><td>Diamond, SiO₂</td></tr>
+          <tr><td>Giant metallic</td><td>Metallic</td><td>High</td><td>Yes (solid &amp; liquid)</td><td>Fe, Cu, Al</td></tr>
+          <tr><td>Simple molecular</td><td>IMFs</td><td>Low</td><td>None (usually)</td><td>I₂, CO₂, H₂O</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout exam">
+      <span class="callout-icon">⭐</span>
+      <span class="callout-text"><strong>Graphite vs Diamond:</strong> Diamond — each C bonded to 4 others in tetrahedral giant covalent lattice; very hard; non-conductor. Graphite — each C bonded to 3 others in layers; delocalised electrons between layers conduct; layers slide (lubricant); soft.</span>
+    </div>
+
+    <!-- QUIZ 3 -->
+    <div class="quiz-section" id="q3">
+      <div class="quiz-header">
+        <span class="quiz-title">Quiz 3 — Bonding &amp; Structure</span>
+        <span class="quiz-meta" id="q3-meta">10 questions</span>
+      </div>
+      <div class="quiz-body" id="q3-body">
+        <div class="quiz-prog-bg"><div class="quiz-prog-fill" id="q3-prog"></div></div>
+        <div id="q3-content"></div>
+        <div class="q-score" id="q3-score">
+          <div class="q-score-n" id="q3-sn"></div>
+          <div class="q-score-d" id="q3-sd"></div>
+          <div class="q-score-msg" id="q3-sm"></div>
+          <div class="q-dots" id="q3-dots"></div>
+          <button class="q-retry" onclick="initQuiz('q3')">Try again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ -->
+  <!-- SECTION 4: INTRODUCTORY ORGANIC & ALKANES -->
+  <!-- ════════════════════════════════════ -->
+  <section class="topic-section" id="s4">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Introductory Organic Chemistry &amp; Alkanes</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="prose">
+      <p>Organic chemistry is the study of carbon-containing compounds. Carbon forms four bonds and can create long chains, branches, and rings — the basis for the enormous variety of organic molecules.</p>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title">Organic Nomenclature — Key Terms</div>
+      <table class="data-table">
+        <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+        <tbody>
+          <tr><td>Homologous series</td><td>A series of compounds with the same functional group, same general formula, and properties that vary gradually. Each member differs by CH₂.</td></tr>
+          <tr><td>Functional group</td><td>The atom or group responsible for the characteristic reactions of the molecule.</td></tr>
+          <tr><td>Structural isomers</td><td>Compounds with the same molecular formula but different structural arrangements of atoms.</td></tr>
+          <tr><td>Saturated</td><td>Contains only single C–C bonds; no double or triple bonds.</td></tr>
+          <tr><td>Unsaturated</td><td>Contains at least one C=C or C≡C bond.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card amber">
+      <div class="card-title">Alkanes — CₙH₂ₙ₊₂</div>
+      <ul class="check-list">
+        <li>Saturated hydrocarbons; only C–C and C–H single bonds.</li>
+        <li>General formula: <strong>CₙH₂ₙ₊₂</strong></li>
+        <li>Boiling point increases with chain length (more London forces) and decreases with branching (less surface contact area).</li>
+        <li>Largely unreactive due to strong, non-polar C–H and C–C bonds.</li>
+      </ul>
+      <table class="data-table" style="margin-top:0.75rem">
+        <thead><tr><th>n</th><th>Name</th><th>Formula</th><th>State (RTP)</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Methane</td><td>CH₄</td><td>Gas</td></tr>
+          <tr><td>2</td><td>Ethane</td><td>C₂H₆</td><td>Gas</td></tr>
+          <tr><td>3</td><td>Propane</td><td>C₃H₈</td><td>Gas</td></tr>
+          <tr><td>4</td><td>Butane</td><td>C₄H₁₀</td><td>Gas</td></tr>
+          <tr><td>5</td><td>Pentane</td><td>C₅H₁₂</td><td>Liquid</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card coral">
+      <div class="card-title">Free Radical Substitution (FRS)</div>
+      <div class="prose"><p>The reaction of alkanes with halogens in the presence of <strong>UV light</strong> or high temperature.</p></div>
+      <ul class="check-list">
+        <li><strong>Initiation:</strong> Cl₂ → 2Cl• &nbsp;(UV light breaks Cl–Cl bond homolytically)</li>
+        <li><strong>Propagation (×n):</strong><br>
+          &nbsp;&nbsp;Cl• + CH₄ → CH₃• + HCl<br>
+          &nbsp;&nbsp;CH₃• + Cl₂ → CH₃Cl + Cl•</li>
+        <li><strong>Termination:</strong> any two radicals combine:<br>
+          &nbsp;&nbsp;2Cl• → Cl₂ &nbsp;|&nbsp; Cl• + CH₃• → CH₃Cl &nbsp;|&nbsp; 2CH₃• → C₂H₆</li>
+        <li>The reaction produces a <strong>mixture of products</strong> (mono-, di-, tri-substituted etc.) — makes it unselective.</li>
+        <li>Curly arrows represent movement of <strong>one electron</strong> (fish-hook arrow •→) in radical mechanisms.</li>
+      </ul>
+    </div>
+
+    <div class="card green">
+      <div class="card-title">Combustion of Alkanes</div>
+      <ul class="check-list">
+        <li><strong>Complete combustion:</strong> CₙH₂ₙ₊₂ + excess O₂ → CO₂ + H₂O (blue flame)</li>
+        <li><strong>Incomplete combustion:</strong> limited O₂ → CO and/or C (soot) produced</li>
+        <li>Alkanes are the main components of fossil fuels (crude oil fractions).</li>
+        <li>Cracking breaks large alkanes into smaller alkanes + alkenes using heat and/or a catalyst.</li>
+      </ul>
+    </div>
+
+    <div class="callout exam">
+      <span class="callout-icon">⭐</span>
+      <span class="callout-text"><strong>Mechanism question:</strong> You must draw the full mechanism for FRS showing fish-hook arrows for each radical step, identify the stage (initiation/propagation/termination), and be able to name each intermediate and product.</span>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════ -->
+  <!-- SECTION 5: ALKENES -->
+  <!-- ════════════════════════════════════ -->
+  <section class="topic-section" id="s5">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Alkenes</h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="prose">
+      <p>Alkenes are unsaturated hydrocarbons containing at least one C=C double bond. The double bond consists of a <strong>sigma (σ) bond</strong> and a <strong>pi (π) bond</strong>, making alkenes much more reactive than alkanes.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="def">
+        <div class="def-term">General formula</div>
+        <div class="def-text">CₙH₂ₙ for non-cyclic alkenes with one double bond.</div>
+      </div>
+      <div class="def">
+        <div class="def-term">σ (sigma) bond</div>
+        <div class="def-text">Formed by end-on overlap of orbitals along the internuclear axis. Can rotate freely.</div>
+      </div>
+      <div class="def">
+        <div class="def-term">π (pi) bond</div>
+        <div class="def-text">Formed by sideways overlap of p-orbitals above and below the plane. Restricts rotation → gives rise to E/Z isomerism.</div>
+      </div>
+      <div class="def">
+        <div class="def-term">E/Z Isomerism</div>
+        <div class="def-text">Occurs when each carbon of the C=C has two different groups attached. E (entgegen) = higher priority groups on opposite sides. Z (zusammen) = same side. Priority by atomic number (Cahn-Ingold-Prelog).</div>
+      </div>
+    </div>
+
+    <div class="card blue">
+      <div class="card-title">Electrophilic Addition — The Key Reaction Type</div>
+      <div class="prose"><p>The electron-rich π bond attacks electrophiles (electron-deficient species). The double bond opens and new atoms are added across it.</p></div>
+      <table class="data-table">
+        <thead><tr><th>Reagent</th><th>Conditions</th><th>Product</th><th>Mechanism</th></tr></thead>
+        <tbody>
+          <tr><td>HBr (or HCl)</td><td>Room temp, no catalyst</td><td>Bromoalkane (haloalkane)</td><td>Electrophilic addition</td></tr>
+          <tr><td>Br₂ (bromine water)</td><td>Room temp, no catalyst</td><td>Dibromoalkane</td><td>Electrophilic addition</td></tr>
+          <tr><td>H₂O (steam)</td><td>300°C, 60 atm, H₃PO₄ catalyst</td><td>Alcohol</td><td>Electrophilic addition</td></tr>
+          <tr><td>H₂</td><td>150°C, Ni catalyst</td><td>Alkane</td><td>Catalytic hydrogenation</td></tr>
+          <tr><td>KMnO₄ (aq)</td><td>Cold, acidified</td><td>Diol</td><td>Oxidation</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card amber">
+      <div class="card-title">Markovnikov's Rule &amp; Carbocation Stability</div>
+      <ul class="check-list">
+        <li>When HX adds to an unsymmetrical alkene, the H goes to the carbon with <strong>more hydrogens</strong> already attached.</li>
+        <li>This is because the more substituted carbocation is more stable (more alkyl groups donate electrons → stabilise the positive charge).</li>
+        <li><strong>Stability order:</strong> tertiary &gt; secondary &gt; primary carbocation</li>
+        <li>The major product forms via the more stable carbocation intermediate.</li>
+      </ul>
+    </div>
+
+    <div class="card coral">
+      <div class="card-title">Mechanism: Electrophilic Addition of HBr to Ethene</div>
+      <ul class="check-list">
+        <li><strong>Step 1:</strong> The π electrons of C=C attack the δ+ H of HBr. A C–H bond forms, Br⁻ leaves as HBr breaks heterolytically. A carbocation intermediate is formed.</li>
+        <li><strong>Step 2:</strong> Br⁻ attacks the carbocation. A C–Br bond forms.</li>
+        <li>Overall: CH₂=CH₂ + HBr → CH₃CH₂Br (bromoethane)</li>
+        <li>Draw with <strong>curly arrows</strong> (representing electron pair movement) from π bond → H, and from Br⁻ → carbocation.</li>
+      </ul>
+    </div>
+
+    <div class="card green">
+      <div class="card-title">Test for Alkenes + Polymerisation</div>
+      <ul class="check-list">
+        <li>Add <strong>bromine water</strong> — alkenes decolourise it from orange-brown to colourless (dibromoalkane forms). Alkanes do not react.</li>
+        <li>Add <strong>acidified KMnO₄</strong> — alkenes turn it from purple to colourless.</li>
+        <li><strong>Addition polymerisation:</strong> many alkene monomers join to form a long chain polymer (e.g. ethene → poly(ethene)).</li>
+        <li>Repeat unit is shown in brackets with a subscript n: —[CH₂–CH₂]ₙ—</li>
+        <li>Draw from monomer by opening the double bond and showing the repeat unit with bonds at each end.</li>
+      </ul>
+    </div>
+
+    <div class="callout exam">
+      <span class="callout-icon">⭐</span>
+      <span class="callout-text"><strong>E/Z exam tip:</strong> To assign E or Z, use CIP priority rules — higher atomic number = higher priority at each carbon. If both higher-priority groups are on the same side → Z. Opposite sides → E. Note: E/Z is not the same as cis/trans (though often the same for simple cases).</span>
+    </div>
+
+    <!-- QUIZ 4 -->
+    <div class="quiz-section" id="q4">
+      <div class="quiz-header">
+        <span class="quiz-title">Quiz 4 — Organic Chemistry &amp; Alkenes</span>
+        <span class="quiz-meta" id="q4-meta">10 questions</span>
+      </div>
+      <div class="quiz-body" id="q4-body">
+        <div class="quiz-prog-bg"><div class="quiz-prog-fill" id="q4-prog"></div></div>
+        <div id="q4-content"></div>
+        <div class="q-score" id="q4-score">
+          <div class="q-score-n" id="q4-sn"></div>
+          <div class="q-score-d" id="q4-sd"></div>
+          <div class="q-score-msg" id="q4-sm"></div>
+          <div class="q-dots" id="q4-dots"></div>
+          <button class="q-retry" onclick="initQuiz('q4')">Try again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<!-- ─────────────────────── QUIZ ENGINE ─────────────────────── -->
+<script>
+const QUIZZES = {
+  q1: [
+    {q:"What is the molar mass of H₂SO₄?", opts:["49 g/mol","96 g/mol","98 g/mol","100 g/mol"], ans:2, exp:"H₂SO₄: 2(1) + 32 + 4(16) = 2 + 32 + 64 = 98 g/mol."},
+    {q:"How many moles are in 44 g of CO₂? (Mᵣ = 44)", opts:["0.5 mol","1.0 mol","2.0 mol","44 mol"], ans:1, exp:"n = m/M = 44/44 = 1.0 mol."},
+    {q:"What is the concentration (mol/dm³) of a solution containing 0.2 mol in 500 cm³?", opts:["0.1 mol/dm³","0.4 mol/dm³","0.5 mol/dm³","100 mol/dm³"], ans:1, exp:"500 cm³ = 0.5 dm³. c = n/V = 0.2/0.5 = 0.4 mol/dm³."},
+    {q:"At RTP, what volume does 2 mol of an ideal gas occupy?", opts:["12 dm³","22.4 dm³","24 dm³","48 dm³"], ans:3, exp:"Molar volume at RTP = 24.0 dm³/mol. V = 2 × 24.0 = 48 dm³."},
+    {q:"A compound is 40% C, 6.67% H, 53.33% O. What is its empirical formula?", opts:["CH₂O","C₂H₄O₂","CHO","CH₃O"], ans:0, exp:"Moles: C = 40/12 = 3.33; H = 6.67/1 = 6.67; O = 53.33/16 = 3.33. Ratio = 1:2:1 → CH₂O."},
+    {q:"Which of the following is correct for atom economy?", opts:["(mass of desired product / mass of limiting reagent) × 100","(Mᵣ of desired product / sum of Mᵣ of all products) × 100","(actual yield / theoretical yield) × 100","(moles of product / moles of reactant) × 100"], ans:1, exp:"Atom economy = (Mᵣ of desired product / sum of Mᵣ of all products) × 100. It assesses how much of the reactant atoms end up in the desired product."},
+    {q:"0.5 mol of NaCl is dissolved to make 250 cm³ of solution. What is the concentration?", opts:["0.5 mol/dm³","1.0 mol/dm³","2.0 mol/dm³","0.125 mol/dm³"], ans:2, exp:"250 cm³ = 0.25 dm³. c = 0.5/0.25 = 2.0 mol/dm³."},
+    {q:"In the reaction: 2Mg + O₂ → 2MgO, what mass of MgO is produced from 4.8 g of Mg? (Mg = 24, O = 16)", opts:["4.0 g","8.0 g","12.0 g","16.0 g"], ans:1, exp:"Moles Mg = 4.8/24 = 0.2 mol. Moles MgO = 0.2 mol (1:1 ratio). Mass MgO = 0.2 × 40 = 8.0 g."},
+    {q:"Which state symbol represents an aqueous solution?", opts:["(s)","(l)","(g)","(aq)"], ans:3, exp:"(aq) denotes a substance dissolved in water (aqueous solution)."},
+    {q:"What is the volume (at RTP) of 3.2 g of SO₂? (Mᵣ = 64)", opts:["1.2 dm³","12 dm³","24 dm³","1.2 cm³"], ans:0, exp:"n = 3.2/64 = 0.05 mol. V = 0.05 × 24.0 = 1.2 dm³."}
+  ],
+  q2: [
+    {q:"What is the electron configuration of a calcium atom (Z = 20)?", opts:["2,8,8,2","2,8,10","2,10,8","1s² 2s² 2p⁶ 3s² 3p⁶ 4p²"], ans:0, exp:"Ca: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² → simplified: 2,8,8,2."},
+    {q:"An atom X has 17 protons, 18 neutrons. What is its mass number?", opts:["17","18","35","36"], ans:2, exp:"Mass number = protons + neutrons = 17 + 18 = 35."},
+    {q:"Isotopes of the same element have the same...", opts:["mass number","number of neutrons","number of protons","number of neutrons and mass number"], ans:2, exp:"Isotopes have the same number of protons (same atomic number) but different numbers of neutrons."},
+    {q:"In a mass spectrometer, what quantity is measured to separate ions?", opts:["Charge only","Mass only","Mass-to-charge ratio (m/z)","Velocity only"], ans:2, exp:"Ions are deflected by a magnetic field based on their mass-to-charge ratio (m/z)."},
+    {q:"Why is the first ionisation energy of oxygen lower than that of nitrogen?", opts:["Oxygen has more protons","Oxygen's 2p electrons repel each other due to pairing","Nitrogen has a full outer shell","Oxygen has a larger atomic radius"], ans:1, exp:"N has three unpaired 2p electrons (extra stable half-filled sub-shell). In O, two electrons share a 2p orbital — their repulsion makes removal easier, lowering IE₁."},
+    {q:"Which of the following has the electron configuration [Ar] 3d⁶ 4s²?", opts:["Mn (Z=25)","Fe (Z=26)","Co (Z=27)","Ni (Z=28)"], ans:1, exp:"Fe (Z=26): 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁶ 4s² = [Ar] 3d⁶ 4s²."},
+    {q:"How many sub-shells are in the third shell (n = 3)?", opts:["1","2","3","4"], ans:2, exp:"n = 3 contains 3s, 3p, and 3d sub-shells — three sub-shells in total."},
+    {q:"What is the Aᵣ of chlorine if ³⁵Cl is 75% abundant and ³⁷Cl is 25% abundant?", opts:["35.0","35.5","36.0","36.5"], ans:1, exp:"Aᵣ = (75×35 + 25×37)/100 = (2625 + 925)/100 = 3550/100 = 35.5."},
+    {q:"Down Group 2, first ionisation energy...", opts:["Increases — more protons pulling electrons","Decreases — more shielding and greater atomic radius","Stays the same — same number of outer electrons","Increases — more electrons in total"], ans:1, exp:"Down a group, atomic radius increases and shielding increases, so the outer electron is less attracted to the nucleus — lower IE₁."},
+    {q:"The electron configuration of Fe³⁺ (Z = 26) is:", opts:["[Ar] 3d⁵ 4s²","[Ar] 3d⁵","[Ar] 3d⁶ 4s²","[Ar] 3d³ 4s²"], ans:1, exp:"Fe is [Ar] 3d⁶ 4s². When forming Fe³⁺, 4s electrons are removed first (2), then one 3d electron: [Ar] 3d⁵."}
+  ],
+  q3: [
+    {q:"Which type of bonding involves the transfer of electrons?", opts:["Covalent","Metallic","Ionic","Hydrogen"], ans:2, exp:"Ionic bonding involves the complete transfer of electrons from a metal to a non-metal, forming oppositely charged ions."},
+    {q:"What is the shape and bond angle of a water molecule?", opts:["Linear, 180°","Trigonal planar, 120°","Bent, 104.5°","Tetrahedral, 109.5°"], ans:2, exp:"Water has 2 bond pairs and 2 lone pairs. The lone pairs repel more → bond angle compressed to 104.5°, bent/V-shape."},
+    {q:"London dispersion forces increase with...", opts:["Decreasing molar mass","Increasing molar mass and surface area","Decreasing number of electrons","Increasing polarity only"], ans:1, exp:"London forces arise from temporary dipoles due to electron movement. More electrons (higher Mᵣ) and greater surface area = stronger London forces."},
+    {q:"Why does graphite conduct electricity but diamond does not?", opts:["Graphite is denser","Graphite has delocalised electrons between its layers; diamond has none","Graphite has ionic bonds","Diamond has free electrons"], ans:1, exp:"In graphite, each C forms 3 bonds, leaving one delocalised electron per carbon that can move and carry charge. In diamond all 4 electrons are used in C–C bonds."},
+    {q:"Which molecule has a trigonal pyramidal shape?", opts:["CO₂","BF₃","NH₃","CH₄"], ans:2, exp:"NH₃ has 3 bond pairs and 1 lone pair. The lone pair pushes the bond pairs down giving a trigonal pyramidal shape (107°)."},
+    {q:"For hydrogen bonding to occur, hydrogen must be bonded to...", opts:["Any electronegative atom","F, O, or N only","Carbon","A metal"], ans:1, exp:"Hydrogen bonding requires H bonded to a highly electronegative atom (F, O, or N) and a lone pair on F, O, or N on a neighbouring molecule."},
+    {q:"Which of these has the highest boiling point?", opts:["CH₄","C₄H₁₀","C₈H₁₈","C₂H₆"], ans:2, exp:"Longer chains = greater molar mass = stronger London dispersion forces = higher boiling point. C₈H₁₈ (octane) has the highest boiling point here."},
+    {q:"What is the bond angle in CO₂?", opts:["104.5°","107°","120°","180°"], ans:3, exp:"CO₂ has 2 double bond pairs and no lone pairs → linear shape → 180° bond angle."},
+    {q:"Giant ionic lattices have high melting points because...", opts:["They have strong covalent bonds","Electrostatic attractions between oppositely charged ions act in all directions and are strong","They have delocalised electrons","London forces are very strong in ionic compounds"], ans:1, exp:"In a giant ionic lattice, strong electrostatic attractions act in all directions between many oppositely charged ions — a lot of energy is needed to overcome them."},
+    {q:"Which property is shown by simple molecular substances?", opts:["High melting point","Electrical conductivity when solid","Low melting point","They dissolve in all solvents"], ans:2, exp:"Simple molecular substances have weak intermolecular forces (London, dipole-dipole, or H-bonds). Little energy is needed to overcome these → low melting/boiling points."}
+  ],
+  q4: [
+    {q:"What is the general formula for a non-cyclic alkene with one double bond?", opts:["CₙH₂ₙ₊₂","CₙH₂ₙ","CₙH₂ₙ₋₂","CₙH₂ₙ₊₁"], ans:1, exp:"Alkenes: CₙH₂ₙ (one degree of unsaturation from the C=C double bond)."},
+    {q:"What type of mechanism does the reaction of HBr with ethene follow?", opts:["Free radical substitution","Nucleophilic addition","Electrophilic addition","Electrophilic substitution"], ans:2, exp:"The electron-rich π bond of alkenes attacks the electrophile HBr — this is electrophilic addition."},
+    {q:"Which reagent is used to test for the presence of a C=C double bond?", opts:["Litmus solution","Bromine water","Sodium hydroxide","Silver nitrate"], ans:1, exp:"Bromine water (orange-brown) is decolourised to colourless when shaken with an alkene — the Br₂ adds across the double bond."},
+    {q:"In free radical substitution of methane with Cl₂, what initiates the reaction?", opts:["High pressure","UV light or heat","A catalyst","An acid"], ans:1, exp:"UV light (or high temperature) provides sufficient energy to break the Cl–Cl bond homolytically, generating Cl• radicals that initiate the chain reaction."},
+    {q:"What is the major product when HBr adds to propene (CH₃CH=CH₂)?", opts:["1-bromopropane","2-bromopropane","1,2-dibromopropane","Propanal"], ans:1, exp:"By Markovnikov's rule, H adds to the CH₂ (more H already) and Br to the CH — forming the more stable secondary carbocation intermediate → 2-bromopropane."},
+    {q:"Which type of bond prevents rotation around the C=C double bond?", opts:["σ (sigma) bond","π (pi) bond","Ionic bond","Dative covalent bond"], ans:1, exp:"The π bond is formed by sideways overlap of p-orbitals above and below the C–C axis. Rotation would break this overlap, so rotation is restricted."},
+    {q:"E/Z isomerism in alkenes requires...", opts:["A chiral centre","Two different groups on each carbon of the C=C","An asymmetric molecule only","Three or more carbon atoms"], ans:1, exp:"For E/Z isomerism: each carbon of the C=C must carry two different substituents. If either carbon has two identical groups, E/Z isomerism is not possible."},
+    {q:"What are the products of complete combustion of propane?", opts:["CO + H₂O","C + H₂","CO₂ + H₂O","CO₂ + H₂"], ans:2, exp:"Complete combustion (excess O₂): C₃H₈ + 5O₂ → 3CO₂ + 4H₂O. Carbon dioxide and water are always the products."},
+    {q:"Which of the following is a termination step in free radical substitution?", opts:["Cl₂ → 2Cl•","Cl• + CH₄ → CH₃• + HCl","CH₃• + Cl₂ → CH₃Cl + Cl•","2Cl• → Cl₂"], ans:3, exp:"Termination occurs when two radicals combine to give a stable molecule. 2Cl• → Cl₂ removes two radicals from the chain reaction — ending it."},
+    {q:"What conditions are required for the addition of water (hydration) to an alkene?", opts:["Room temperature, no catalyst","300°C, 60 atm, H₃PO₄ catalyst","150°C, Ni catalyst","UV light"], ans:1, exp:"Industrial hydration of ethene: 300°C, 60 atm, with phosphoric acid (H₃PO₄) as catalyst. These conditions are needed to achieve an acceptable rate and yield."}
+  ]
+};
+
+const STATE = {};
+
+function initQuiz(id) {
+  STATE[id] = { cur: 0, score: 0, results: [] };
+  document.getElementById(id+'-score').style.display = 'none';
+  renderQ(id);
+}
+
+function renderQ(id) {
+  const s = STATE[id];
+  const qs = QUIZZES[id];
+  const total = qs.length;
+  document.getElementById(id+'-prog').style.width = ((s.cur/total)*100)+'%';
+  document.getElementById(id+'-meta').textContent = (s.cur+1)+' / '+total;
+  const q = qs[s.cur];
+  const L = ['A','B','C','D'];
+  document.getElementById(id+'-content').innerHTML = `
+    <div class="q-num">Q${s.cur+1} of ${total}</div>
+    <div class="q-text">${q.q}</div>
+    <div class="q-opts" id="${id}-opts">
+      ${q.opts.map((o,i)=>`<button class="q-opt" onclick="pickQ('${id}',${i})" id="${id}-opt${i}"><span class="q-ltr">${L[i]}</span><span class="q-txt">${o}</span></button>`).join('')}
+    </div>
+    <div class="q-fb" id="${id}-fb"></div>
+    <button class="q-nxt" id="${id}-nxt" onclick="nextQ('${id}')">${s.cur===total-1?'See results →':'Next question →'}</button>
+  `;
+}
+
+function pickQ(id, i) {
+  const s = STATE[id];
+  const q = QUIZZES[id][s.cur];
+  const btns = document.querySelectorAll('#'+id+'-opts .q-opt');
+  btns.forEach(b=>b.disabled=true);
+  const fb = document.getElementById(id+'-fb');
+  const nxt = document.getElementById(id+'-nxt');
+  if(i===q.ans){
+    btns[i].classList.add('correct');
+    fb.className='q-fb c';
+    fb.innerHTML='<strong>Correct.</strong> '+q.exp;
+    s.score++; s.results.push(true);
+  } else {
+    btns[i].classList.add('wrong');
+    btns[q.ans].classList.add('reveal');
+    fb.className='q-fb w';
+    fb.innerHTML='<strong>Not quite.</strong> '+q.exp;
+    s.results.push(false);
+  }
+  nxt.style.display='inline-block';
+}
+
+function nextQ(id) {
+  const s = STATE[id];
+  s.cur++;
+  if(s.cur >= QUIZZES[id].length){ showScore(id); return; }
+  renderQ(id);
+}
+
+function showScore(id) {
+  const s = STATE[id];
+  const total = QUIZZES[id].length;
+  document.getElementById(id+'-prog').style.width='100%';
+  document.getElementById(id+'-content').innerHTML='';
+  document.getElementById(id+'-meta').textContent = total+' / '+total;
+  const sc = document.getElementById(id+'-score');
+  sc.style.display='block';
+  document.getElementById(id+'-sn').textContent=s.score;
+  document.getElementById(id+'-sd').textContent='out of '+total;
+  const pct = Math.round((s.score/total)*100);
+  let msg;
+  if(pct>=90) msg='Excellent — exam ready!';
+  else if(pct>=70) msg='Good work — review the ones you missed.';
+  else if(pct>=50) msg='Keep practising — re-read the notes above.';
+  else msg='Study this section again, then retry.';
+  document.getElementById(id+'-sm').textContent=msg;
+  document.getElementById(id+'-dots').innerHTML=s.results.map(r=>`<div class="q-dot" style="background:${r?'#22c55e':'#ef4444'}"></div>`).join('');
+}
+
+['q1','q2','q3','q4'].forEach(id => initQuiz(id));
+
+// Sidebar active link on scroll
+const sections = document.querySelectorAll('.topic-section, .quiz-section');
+const navLinks = document.querySelectorAll('.nav-link');
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      navLinks.forEach(l=>l.classList.remove('active'));
+      const match = document.querySelector('.nav-link[href="#'+e.target.id+'"]');
+      if(match) match.classList.add('active');
+    }
+  });
+},{threshold:0.3});
+sections.forEach(s=>observer.observe(s));
+</script>
+</body>
+</html>
